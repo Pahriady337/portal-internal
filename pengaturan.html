@@ -41,11 +41,6 @@
             </div>
           </div>
           <div class="border-t border-border"></div>
-          <a href="#pengaturan" id="menu-goto-settings" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors">
-            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">settings</span>
-            <span class="font-label text-label-lg">Pengaturan</span>
-          </a>
-          <div class="border-t border-border"></div>
           <a href="login.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-warning-bg/50 hover:text-warning-text transition-colors">
             <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">logout</span>
             <span class="font-label text-label-lg">Log Out</span>
@@ -429,7 +424,7 @@
         secPengaturan.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       document.getElementById('btn-pengaturan').addEventListener('click', openPengaturan);
-      document.getElementById('menu-goto-settings').addEventListener('click', function (e) {
+      var mgs = document.getElementById('menu-goto-settings'); if (mgs) mgs.addEventListener('click', function (e) {
         e.preventDefault();
         document.getElementById('account-menu').setAttribute('hidden', '');
         openPengaturan();
