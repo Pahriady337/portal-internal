@@ -78,8 +78,15 @@ function handleUpsertMaster(payload) {
   item.updated_at = nowIso();
 
   if (item.id) {
+    if (sheetName === SHEETS.USERS) {
+      if (item.password) {
+        item.password = hashPassword(item.password);
+      } else {
+        delete item.password;
+      }
+    }
     var updated = updateRowByKey(sheetName, 'id', item.id, item);
-    if (updated) return okResponse(updated, 'Data master berhasil diperbarui');
+    if (updated) return okResponse(sheetName === SHEETS.USERS ? sanitizeUser(updated) : updated, 'Data master berhasil diperbarui');
   }
 
   var prefix = payload.entity === 'mobil' ? 'MBL' : (payload.entity === 'barang' ? 'BRG' : 'USR');

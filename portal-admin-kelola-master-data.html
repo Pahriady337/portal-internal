@@ -256,41 +256,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- TAB 4: Manajemen Akun Karyawan (Users) -->
       <section id="panel-users" class="master-panel hidden flex flex-col gap-gutter-md" aria-label="Manajemen Akun Karyawan">
-        <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-lg rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)]">
+        <button id="btn-add-user" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-lg rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)]">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
           <span data-design-text-token="label-lg">Tambah Akun Karyawan</span>
         </button>
 
-        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
-          <div class="flex items-start justify-between gap-gutter-sm">
-            <div class="min-w-0">
-              <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Budi Santoso</h3>
-              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Div. Operasional • Role: User</p>
-            </div>
-            <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-error-bg text-error font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">TERKUNCI</span>
-          </div>
-          <div class="grid grid-cols-2 gap-gutter-sm">
-            <button type="button" class="py-gutter-xs px-gutter-sm rounded-control bg-primary-soft text-brand-indigo font-label text-label-sm">Buka Kunci Akun</button>
-            <button type="button" class="py-gutter-xs px-gutter-sm rounded-control bg-background border border-border text-text-primary font-label text-label-sm">Reset Password</button>
-          </div>
-        </article>
-
-        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
-          <div class="flex items-start justify-between gap-gutter-sm">
-            <div class="min-w-0">
-              <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">PAHRIADY</h3>
-              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Div. Umum • Role: User</p>
-            </div>
-            <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">AKTIF</span>
-          </div>
-          <div class="grid grid-cols-2 gap-gutter-sm">
-            <button type="button" class="py-gutter-xs px-gutter-sm rounded-control bg-background border border-border text-text-primary font-label text-label-sm">Reset Password</button>
-            <button type="button" class="py-gutter-xs px-gutter-sm rounded-control bg-warning-bg text-warning-text font-label text-label-sm">Nonaktifkan</button>
-          </div>
-        </article>
+        <div id="users-list-container" class="flex flex-col gap-gutter-md">
+          <p class="font-body text-body-sm text-text-secondary text-center py-gutter-md">Memuat daftar akun...</p>
+        </div>
       </section>
 
     </main>
+
+    <!-- Modal Tambah / Edit Akun Karyawan -->
+    <div id="user-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-center justify-center p-page-margin">
+      <div role="dialog" aria-modal="true" aria-labelledby="user-modal-title" class="w-full max-w-sm bg-surface border border-border rounded-card p-section shadow-2xl flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h2 id="user-modal-title" class="font-headline text-headline-md text-text-primary">Tambah Akun Karyawan</h2>
+          <button type="button" id="user-modal-close" class="w-8 h-8 rounded-sm text-text-secondary hover:bg-background inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div id="user-modal-alert" hidden class="px-gutter-md py-gutter-sm rounded-control text-body-sm border"></div>
+        <form id="user-form" class="flex flex-col gap-gutter-sm">
+          <input type="hidden" id="u-id">
+          <div>
+            <label for="u-nama" class="font-label text-label-sm text-text-primary">Nama Lengkap</label>
+            <input id="u-nama" type="text" required class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div>
+              <label for="u-nip" class="font-label text-label-sm text-text-primary">NIP</label>
+              <input id="u-nip" type="text" required class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+            </div>
+            <div>
+              <label for="u-username" class="font-label text-label-sm text-text-primary">Username</label>
+              <input id="u-username" type="text" required class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+            </div>
+          </div>
+          <div>
+            <label for="u-email" class="font-label text-label-sm text-text-primary">Email (untuk Reset Password)</label>
+            <input id="u-email" type="email" required class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div>
+              <label for="u-divisi" class="font-label text-label-sm text-text-primary">Divisi</label>
+              <input id="u-divisi" type="text" value="Umum" class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+            </div>
+            <div>
+              <label for="u-role" class="font-label text-label-sm text-text-primary">Role</label>
+              <select id="u-role" class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+                <option value="karyawan">Karyawan</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="u-password" class="font-label text-label-sm text-text-primary">Password <span id="u-pass-hint" class="text-text-secondary font-normal">(otomatis di-hash)</span></label>
+            <input id="u-password" type="password" minlength="6" placeholder="Min. 6 karakter" class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+          </div>
+          <button id="u-submit" type="submit" class="mt-2 w-full py-gutter-md rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg uppercase">
+            Simpan Akun
+          </button>
+        </form>
+      </div>
+    </div>
 
     <!-- Fixed Bottom Navigation Bar (4-tab Admin Shell) -->
     <nav aria-label="Navigasi Portal Admin" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-border">
@@ -364,5 +394,149 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      var listEl = document.getElementById('users-list-container');
+      var modal = document.getElementById('user-modal');
+      var form = document.getElementById('user-form');
+      var alertBox = document.getElementById('user-modal-alert');
+      var addBtn = document.getElementById('btn-add-user');
+      var closeBtn = document.getElementById('user-modal-close');
+      var loadedUsers = false;
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      async function loadUsers() {
+        if (!window.PortalAPI || !listEl) return;
+        listEl.innerHTML = '<p class="font-body text-body-sm text-text-secondary text-center py-gutter-md">Memuat daftar akun dari Google Sheets...</p>';
+        try {
+          var res = await window.PortalAPI.apiGet('master_list', { entity: 'users' });
+          var users = res.data || [];
+          if (!users.length) {
+            listEl.innerHTML = '<p class="font-body text-body-sm text-text-secondary text-center py-gutter-md">Belum ada akun karyawan.</p>';
+            return;
+          }
+          listEl.innerHTML = users.map(function (u) {
+            var isActive = String(u.status || '').toUpperCase() === 'AKTIF';
+            var badgeCls = isActive ? 'bg-success-bg text-success-text' : 'bg-warning-bg text-warning-text';
+            var toggleLabel = isActive ? 'Nonaktifkan' : 'Aktifkan';
+            var nextStatus = isActive ? 'NONAKTIF' : 'AKTIF';
+            return (
+              '<article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">' +
+                '<div class="flex items-start justify-between gap-gutter-sm">' +
+                  '<div class="min-w-0">' +
+                    '<h3 class="font-title text-title-sm text-text-primary truncate">' + esc(u.nama) + '</h3>' +
+                    '<p class="font-body text-body-sm text-text-secondary truncate">' + esc(u.username) + ' • ' + esc(u.divisi || '-') + ' • Role: ' + esc(u.role) + '</p>' +
+                    '<p class="font-body text-body-sm text-text-secondary truncate">' + esc(u.email || 'Belum ada email') + '</p>' +
+                  '</div>' +
+                  '<span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill ' + badgeCls + ' font-badge text-badge-xs uppercase">' + esc(u.status) + '</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-gutter-sm">' +
+                  '<button type="button" data-action="edit-pass" data-user=\'' + esc(JSON.stringify(u)) + '\' class="py-gutter-xs px-gutter-sm rounded-control bg-background border border-border text-text-primary font-label text-label-sm">Edit / Reset Pass</button>' +
+                  '<button type="button" data-action="toggle-status" data-id="' + esc(u.id) + '" data-next="' + nextStatus + '" class="py-gutter-xs px-gutter-sm rounded-control bg-warning-bg text-warning-text font-label text-label-sm">' + toggleLabel + '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+        } catch (err) {
+          listEl.innerHTML = '<p class="font-body text-body-sm text-error text-center py-gutter-md">' + esc(err.message) + '</p>';
+        }
+      }
+
+      function openUserModal(u) {
+        alertBox.hidden = true;
+        document.getElementById('u-id').value = u ? u.id : '';
+        document.getElementById('u-nama').value = u ? (u.nama || '') : '';
+        document.getElementById('u-nip').value = u ? (u.nip || '') : '';
+        document.getElementById('u-username').value = u ? (u.username || '') : '';
+        document.getElementById('u-email').value = u ? (u.email || '') : '';
+        document.getElementById('u-divisi').value = u ? (u.divisi || '') : 'Umum';
+        document.getElementById('u-role').value = u ? (u.role || 'karyawan') : 'karyawan';
+        document.getElementById('u-password').value = '';
+        document.getElementById('u-password').required = !u;
+        document.getElementById('user-modal-title').textContent = u ? 'Edit / Reset Password Akun' : 'Tambah Akun Karyawan';
+        document.getElementById('u-pass-hint').textContent = u ? '(kosongkan jika tidak ubah password)' : '(wajib, otomatis di-hash)';
+        modal.hidden = false;
+      }
+
+      if (addBtn) addBtn.addEventListener('click', function () { openUserModal(null); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { modal.hidden = true; });
+      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+
+      if (listEl) {
+        listEl.addEventListener('click', async function (e) {
+          var btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          var act = btn.getAttribute('data-action');
+          if (act === 'edit-pass') {
+            var u = JSON.parse(btn.getAttribute('data-user'));
+            openUserModal(u);
+          } else if (act === 'toggle-status') {
+            btn.disabled = true;
+            try {
+              await window.PortalAPI.apiPost('master_upsert', {
+                entity: 'users',
+                data: { id: btn.getAttribute('data-id'), status: btn.getAttribute('data-next') }
+              });
+              loadUsers();
+            } catch (err) {
+              alert(err.message);
+              btn.disabled = false;
+            }
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var submitBtn = document.getElementById('u-submit');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'MENYIMPAN...';
+          alertBox.hidden = true;
+
+          var data = {
+            id: document.getElementById('u-id').value || undefined,
+            nama: document.getElementById('u-nama').value.trim(),
+            nip: document.getElementById('u-nip').value.trim(),
+            username: document.getElementById('u-username').value.trim(),
+            email: document.getElementById('u-email').value.trim(),
+            divisi: document.getElementById('u-divisi').value.trim(),
+            role: document.getElementById('u-role').value,
+            password: document.getElementById('u-password').value
+          };
+          if (!data.password) delete data.password;
+
+          try {
+            await window.PortalAPI.apiPost('master_upsert', { entity: 'users', data: data });
+            modal.hidden = true;
+            loadUsers();
+          } catch (err) {
+            alertBox.textContent = err.message || 'Gagal menyimpan akun.';
+            alertBox.className = 'px-gutter-md py-gutter-sm rounded-control text-body-sm border bg-error-bg text-error border-error/20';
+            alertBox.hidden = false;
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Simpan Akun';
+          }
+        });
+      }
+
+      var usersTabBtn = document.querySelector('[data-master-tab="users"]');
+      if (usersTabBtn) {
+        usersTabBtn.addEventListener('click', function () {
+          if (!loadedUsers) {
+            loadedUsers = true;
+            loadUsers();
+          }
+        });
+      }
+    })();
+  </script>
   <script src="js/nav.js"></script>
 </body></html>

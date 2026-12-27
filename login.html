@@ -160,6 +160,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
+  <!-- Modal Lupa Password (2 Langkah) -->
+  <div id="forgot-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-center justify-center p-page-margin">
+    <div role="dialog" aria-modal="true" aria-labelledby="forgot-title" class="w-full max-w-sm bg-surface border border-border rounded-card p-section shadow-2xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div>
+          <h2 id="forgot-title" class="font-headline text-headline-md text-text-primary">Reset Password</h2>
+          <p id="forgot-subtitle" class="font-body text-body-sm text-text-secondary">Masukkan Username, NIP, atau Email terdaftar untuk menerima kode 6 digit.</p>
+        </div>
+        <button type="button" id="forgot-close" aria-label="Tutup" class="w-8 h-8 rounded-sm text-text-secondary hover:bg-background inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div id="forgot-alert" hidden class="px-gutter-md py-gutter-sm rounded-control text-body-sm font-body border"></div>
+
+      <!-- Step 1: Minta Kode -->
+      <form id="forgot-step1" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="forgot-identifier" class="font-label text-label-lg text-text-primary">Username / NIP / Email</label>
+          <input id="forgot-identifier" type="text" required placeholder="Contoh: pahriady atau email@perusahaan.co.id" class="w-full px-gutter-md py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+        </div>
+        <button id="forgot-send-btn" type="submit" class="w-full py-gutter-md px-gutter-lg rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg uppercase tracking-wide disabled:opacity-60">
+          Kirim Kode Reset
+        </button>
+      </form>
+
+      <!-- Step 2: Verifikasi Kode & Password Baru -->
+      <form id="forgot-step2" hidden class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="forgot-code" class="font-label text-label-lg text-text-primary">Kode 6 Digit (dari Email)</label>
+          <input id="forgot-code" type="text" inputmode="numeric" maxlength="6" required placeholder="123456" class="w-full px-gutter-md py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md tracking-widest text-center focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="forgot-newpass" class="font-label text-label-lg text-text-primary">Password Baru (min. 6 karakter)</label>
+          <input id="forgot-newpass" type="password" minlength="6" required placeholder="Masukkan password baru" class="w-full px-gutter-md py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+        </div>
+        <button id="forgot-reset-btn" type="submit" class="w-full py-gutter-md px-gutter-lg rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg uppercase tracking-wide disabled:opacity-60">
+          Simpan Password Baru
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script src="js/api.js"></script>
   <script>
     (function () {
@@ -210,6 +253,92 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             errorBox.hidden = false;
             submitBtn.disabled = false;
             submitText.textContent = 'MASUK';
+          }
+        });
+      }
+
+      // Logika Modal Lupa Password
+      var forgotLink = document.querySelector('a[href="#lupa-password"]');
+      var forgotModal = document.getElementById('forgot-modal');
+      var forgotClose = document.getElementById('forgot-close');
+      var forgotAlert = document.getElementById('forgot-alert');
+      var step1Form = document.getElementById('forgot-step1');
+      var step2Form = document.getElementById('forgot-step2');
+      var forgotSub = document.getElementById('forgot-subtitle');
+      var lastIdentifier = '';
+
+      function showForgotAlert(msg, isError) {
+        forgotAlert.textContent = msg;
+        forgotAlert.className = isError
+          ? 'px-gutter-md py-gutter-sm rounded-control text-body-sm font-body border bg-error-bg text-error border-error/20'
+          : 'px-gutter-md py-gutter-sm rounded-control text-body-sm font-body border bg-success-bg text-success-text border-success-dot/30';
+        forgotAlert.hidden = false;
+      }
+
+      function resetForgotModal() {
+        forgotAlert.hidden = true;
+        step1Form.hidden = false;
+        step2Form.hidden = true;
+        forgotSub.textContent = 'Masukkan Username, NIP, atau Email terdaftar untuk menerima kode 6 digit.';
+      }
+
+      if (forgotLink && forgotModal) {
+        forgotLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          resetForgotModal();
+          forgotModal.hidden = false;
+        });
+        forgotClose.addEventListener('click', function () {
+          forgotModal.hidden = true;
+        });
+        forgotModal.addEventListener('click', function (e) {
+          if (e.target === forgotModal) forgotModal.hidden = true;
+        });
+
+        step1Form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var btn = document.getElementById('forgot-send-btn');
+          lastIdentifier = (document.getElementById('forgot-identifier').value || '').trim();
+          forgotAlert.hidden = true;
+          btn.disabled = true;
+          btn.textContent = 'MENGIRIM KODE...';
+          try {
+            var res = await window.PortalAPI.apiPost('forgot_password_request', { identifier: lastIdentifier });
+            showForgotAlert(res.message || 'Kode 6 digit dikirim ke email Anda.', false);
+            forgotSub.textContent = 'Cek inbox/spam email Anda, lalu masukkan kode 6 digit (berlaku 15 menit).';
+            step1Form.hidden = true;
+            step2Form.hidden = false;
+          } catch (err) {
+            showForgotAlert(err.message || 'Gagal mengirim kode reset.', true);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Kirim Kode Reset';
+          }
+        });
+
+        step2Form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var btn = document.getElementById('forgot-reset-btn');
+          var code = (document.getElementById('forgot-code').value || '').trim();
+          var newPassword = document.getElementById('forgot-newpass').value || '';
+          forgotAlert.hidden = true;
+          btn.disabled = true;
+          btn.textContent = 'MENYIMPAN...';
+          try {
+            var res = await window.PortalAPI.apiPost('forgot_password_reset', {
+              identifier: lastIdentifier,
+              code: code,
+              new_password: newPassword
+            });
+            showForgotAlert(res.message || 'Password berhasil diperbarui!', false);
+            setTimeout(function () {
+              forgotModal.hidden = true;
+            }, 1500);
+          } catch (err) {
+            showForgotAlert(err.message || 'Kode salah atau kedaluwarsa.', true);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Simpan Password Baru';
           }
         });
       }

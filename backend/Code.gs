@@ -54,6 +54,10 @@ function doPost(e) {
         return handleLogin(payload);
       case 'verify_session':
         return handleVerifySession(payload);
+      case 'forgot_password_request':
+        return handleForgotPasswordRequest(payload);
+      case 'forgot_password_reset':
+        return handleForgotPasswordReset(payload);
       case 'profile_update':
         return handleUpdateProfile(payload);
 
