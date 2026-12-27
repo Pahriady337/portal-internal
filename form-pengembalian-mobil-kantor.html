@@ -230,32 +230,6 @@
 
   </div>
 
-  <script>
-    (function () {
-      var segments = document.querySelectorAll('.fuel-seg');
-      var readout = document.getElementById('fuel-readout');
-      var hiddenInput = document.getElementById('bensin-bar');
-
-      segments.forEach(function (seg, idx) {
-        seg.addEventListener('click', function () {
-          var isCurrentlyLastActive =
-            seg.classList.contains('active') &&
-            (idx === segments.length - 1 || !segments[idx + 1].classList.contains('active'));
-          var targetLevel = isCurrentlyLastActive ? idx : idx + 1;
-
-          if (hiddenInput) hiddenInput.value = String(targetLevel);
-          if (readout) readout.textContent = targetLevel + ' / 8 Bar';
-
-          segments.forEach(function (s, i) {
-            var active = i < targetLevel;
-            s.classList.toggle('active', active);
-            s.setAttribute('aria-checked', active ? 'true' : 'false');
-          });
-        });
-      });
-    })();
-  </script>
-
-
+  <script src="js/components/fuel-gauge.js"></script>
   <script src="js/nav.js"></script>
 </body></html>

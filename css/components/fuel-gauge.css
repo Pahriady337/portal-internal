@@ -1,5 +1,6 @@
 /* Komponen Fuel Gauge LCD (Form Peminjaman & Pengembalian Mobil Kantor) */
 .fuel-gauge-lcd {
+  --fuel-color: #16A34A;
   background-color: #FFFFFF;
   padding: 16px;
   border-radius: 12px;
@@ -11,6 +12,20 @@
   user-select: none;
   font-family: "Courier New", Courier, monospace;
   width: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.fuel-gauge-lcd[data-fuel-state="safe"] {
+  --fuel-color: #16A34A;
+}
+
+.fuel-gauge-lcd[data-fuel-state="warning"] {
+  --fuel-color: #F59E0B;
+}
+
+.fuel-gauge-lcd[data-fuel-state="danger"] {
+  --fuel-color: #DC2626;
+  border-color: #FCA5A5;
 }
 
 .fuel-gauge-inner {
@@ -81,7 +96,7 @@
 }
 
 .fuel-seg.active {
-  background-color: #1F2937;
+  background-color: var(--fuel-color, #16A34A);
 }
 
 .fuel-scale {
