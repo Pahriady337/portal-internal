@@ -19,7 +19,7 @@
     {
       label: 'Form & Operasional',
       items: [
-        { file: 'bukti-penerimaan-atk.html', title: 'Bukti Penerimaan ATK', icon: 'inventory_2' },
+        { file: 'bukti-penerimaan-atk.html', title: 'Bukti Penerimaan Barang', icon: 'inventory_2' },
         { file: 'form-peminjaman-barang.html', title: 'Peminjaman Barang', icon: 'devices' },
         { file: 'form-pengembalian-barang.html', title: 'Pengembalian Barang', icon: 'assignment_return' },
         { file: 'form-peminjaman-mobil-kantor.html', title: 'Peminjaman Mobil Kantor', icon: 'directions_car' },
