@@ -9,6 +9,10 @@
   async function apiGet(action, params) {
     var url = new URL(API_URL);
     url.searchParams.set('action', action);
+    var session = getSession();
+    if (session && session.token) {
+      url.searchParams.set('token', session.token);
+    }
     if (params) {
       Object.keys(params).forEach(function (k) {
         if (params[k] !== undefined && params[k] !== null && params[k] !== '') {
@@ -23,7 +27,12 @@
   }
 
   async function apiPost(action, body) {
-    var payload = Object.assign({ action: action }, body || {});
+    var session = getSession();
+    var payload = Object.assign(
+      { action: action },
+      session && session.token ? { token: session.token } : {},
+      body || {}
+    );
     // Menggunakan text/plain agar bebas CORS preflight OPTIONS di Google Apps Script
     var res = await fetch(API_URL, {
       method: 'POST',
