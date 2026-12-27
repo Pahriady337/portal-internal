@@ -70,8 +70,8 @@
           </div>
 
           <div class="flex flex-col gap-gutter-xs">
-            <label for="pemberi" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Diserahkan Oleh (Admin / GA)</label>
-            <input id="pemberi" name="pemberi" type="text" value="Budi Santoso (Bagian Umum)" required class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+            <label for="penerima" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Diterima Oleh</label>
+            <input id="penerima" name="penerima" type="text" value="PAHRIADY" required class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
           </div>
 
           <div class="flex flex-col gap-gutter-xs">
@@ -113,5 +113,17 @@
   </div>
 
 
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      if (!window.PortalAPI) return;
+      var session = window.PortalAPI.getSession();
+      var user = session && session.user;
+      var el = document.getElementById('penerima');
+      if (el && user && user.nama) {
+        el.value = user.divisi ? (user.nama + ' (' + user.divisi + ')') : user.nama;
+      }
+    })();
+  </script>
   <script src="js/nav.js"></script>
 </body></html>
