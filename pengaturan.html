@@ -90,7 +90,7 @@
       </section>
 
       <!-- Kartu Kontak (Username & Email) + Data Karyawan Lengkap -->
-      <section aria-label="Data Karyawan" class="flex flex-col gap-gutter-md">
+      <section id="section-data-karyawan" aria-label="Data Karyawan" class="flex flex-col gap-gutter-md">
         <div class="bg-surface border border-border rounded-card divide-y divide-border shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] overflow-hidden">
           <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
             <div>
@@ -417,21 +417,41 @@
         }
       });
 
-      // Tombol Pengaturan -> Buka & Scroll ke Section Pengaturan
+      // Tombol Pengaturan -> Tukar tampilan: sembunyikan Data Karyawan, tampilkan Pengaturan
+      var secDataKaryawan = document.getElementById('section-data-karyawan');
       var secPengaturan = document.getElementById('pengaturan');
-      function openPengaturan() {
-        secPengaturan.hidden = false;
-        secPengaturan.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var btnPengaturan = document.getElementById('btn-pengaturan');
+
+      function showPengaturan() {
+        if (secDataKaryawan) secDataKaryawan.hidden = true;
+        if (secPengaturan) secPengaturan.hidden = false;
+        if (btnPengaturan) btnPengaturan.classList.add('border-brand-indigo', 'bg-primary-soft/50');
       }
-      document.getElementById('btn-pengaturan').addEventListener('click', openPengaturan);
-      var mgs = document.getElementById('menu-goto-settings'); if (mgs) mgs.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.getElementById('account-menu').setAttribute('hidden', '');
-        openPengaturan();
-      });
-      document.getElementById('btn-close-pengaturan').addEventListener('click', function () {
-        secPengaturan.hidden = true;
-      });
+
+      function showDataKaryawan() {
+        if (secPengaturan) secPengaturan.hidden = true;
+        if (secDataKaryawan) secDataKaryawan.hidden = false;
+        if (btnPengaturan) btnPengaturan.classList.remove('border-brand-indigo', 'bg-primary-soft/50');
+      }
+
+      if (btnPengaturan) {
+        btnPengaturan.addEventListener('click', function () {
+          if (secPengaturan && secPengaturan.hidden) {
+            showPengaturan();
+          } else {
+            showDataKaryawan();
+          }
+        });
+      }
+      var mgs = document.getElementById('menu-goto-settings');
+      if (mgs) {
+        mgs.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.getElementById('account-menu').setAttribute('hidden', '');
+          showPengaturan();
+        });
+      }
+      document.getElementById('btn-close-pengaturan').addEventListener('click', showDataKaryawan);
 
       // Tabs Pengaturan
       var tabs = document.querySelectorAll('[role="tab"]');
