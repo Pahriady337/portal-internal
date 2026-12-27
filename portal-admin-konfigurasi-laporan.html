@@ -110,44 +110,44 @@
 
         <!-- Archive Links List -->
         <div class="flex flex-col gap-gutter-md">
-          <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
-            <div class="flex items-center gap-gutter-md min-w-0">
-              <span class="w-10 h-10 rounded-control bg-info-bg text-info-text flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">picture_as_pdf</span>
-              </span>
-              <div class="min-w-0">
-                <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Arsip PDF SPD</h3>
-                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Google Docs • 15 dokumen</p>
-              </div>
-            </div>
-            <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka</span>
-          </article>
-
-          <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
+          <a id="archive-doc-link" href="#" target="_blank" rel="noopener" class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] hover:border-brand-indigo/40 transition-colors flex items-center justify-between gap-gutter-md">
             <div class="flex items-center gap-gutter-md min-w-0">
               <span class="w-10 h-10 rounded-control bg-primary-soft text-brand-purple flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
               </span>
               <div class="min-w-0">
-                <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Arsip PDF Laporan Dinas</h3>
-                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Google Docs • 12 laporan</p>
+                <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Template &amp; Arsip Docs</h3>
+                <p id="archive-doc-meta" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">FORMAT_SURAT/FORMAT_DOC • Memuat...</p>
               </div>
             </div>
             <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka</span>
-          </article>
+          </a>
 
-          <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
+          <a id="archive-pdf-link" href="#" target="_blank" rel="noopener" class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] hover:border-brand-indigo/40 transition-colors flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-control bg-info-bg text-info-text flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">picture_as_pdf</span>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Arsip PDF Surat &amp; Laporan</h3>
+                <p id="archive-pdf-meta" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">FORMAT_SURAT/FORMAT_PDF • Memuat...</p>
+              </div>
+            </div>
+            <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka</span>
+          </a>
+
+          <a id="archive-drive-link" href="#" target="_blank" rel="noopener" class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] hover:border-brand-indigo/40 transition-colors flex items-center justify-between gap-gutter-md">
             <div class="flex items-center gap-gutter-md min-w-0">
               <span class="w-10 h-10 rounded-control bg-warning-bg text-warning-text flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
               </span>
               <div class="min-w-0">
                 <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Folder Foto Google Drive</h3>
-                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Foto 4 Arah Armada &amp; ATK</p>
+                <p id="archive-drive-meta" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">4 Sisi Mobil, Barang &amp; Foto User • Memuat...</p>
               </div>
             </div>
             <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka Drive</span>
-          </article>
+          </a>
         </div>
       </section>
 
@@ -231,6 +231,22 @@
         if (waInput && map.wa_hrd_number) waInput.value = map.wa_hrd_number;
         if (gwInput && map.wa_gateway_url) gwInput.value = map.wa_gateway_url;
         if (tokInput && map.wa_token) tokInput.value = map.wa_token;
+      }).catch(function () {});
+
+      window.PortalAPI.apiGet('drive_archives').then(function (res) {
+        var d = res.data || {};
+        var docLink = document.getElementById('archive-doc-link');
+        var docMeta = document.getElementById('archive-doc-meta');
+        var pdfLink = document.getElementById('archive-pdf-link');
+        var pdfMeta = document.getElementById('archive-pdf-meta');
+        var drvLink = document.getElementById('archive-drive-link');
+        var drvMeta = document.getElementById('archive-drive-meta');
+        if (docLink && d.doc_folder_url) docLink.href = d.doc_folder_url;
+        if (docMeta) docMeta.textContent = 'FORMAT_DOC • ' + (d.doc_count || 0) + ' file';
+        if (pdfLink && d.pdf_folder_url) pdfLink.href = d.pdf_folder_url;
+        if (pdfMeta) pdfMeta.textContent = 'FORMAT_PDF • ' + (d.pdf_count || 0) + ' dokumen PDF';
+        if (drvLink && d.photo_folder_url) drvLink.href = d.photo_folder_url;
+        if (drvMeta) drvMeta.textContent = '4 Sisi Mobil, Barang & User • ' + (d.photo_count || 0) + ' foto';
       }).catch(function () {});
 
       if (form) {
