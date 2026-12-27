@@ -114,21 +114,12 @@
     triggers.forEach(function (btn) {
       btn.addEventListener('click', openDrawer);
     });
-  }
-
-  // Login smart routing: username "admin" -> Portal Admin, lainnya -> Dashboard Karyawan
-  if (currentFile === 'login.html') {
-    var loginForm = document.querySelector('form');
-    if (loginForm) {
-      loginForm.addEventListener('submit', function (e) {
-        var userInput = document.getElementById('username');
-        var val = userInput ? String(userInput.value || '').trim().toLowerCase() : '';
-        if (val === 'admin') {
-          e.preventDefault();
-          window.location.href = 'portal-admin-dashboard-monitoring.html';
-        }
+    var logoutLinks = document.querySelectorAll('a[href="login.html"]');
+    logoutLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        try { localStorage.removeItem('portal_internal_session'); } catch (_) {}
       });
-    }
+    });
   }
 
   if (document.readyState === 'loading') {

@@ -1,6 +1,9 @@
 /**
  * Auth.gs
- * Komponen autentikasi dan manajemen profil pengguna.
+ * Komponen autentikasi dengan Lapis 1 Keamanan:
+ * - Secret pepper & HMAC key disimpan di Script Properties (Brankas Rahasia)
+ * - Password di-hash menggunakan SHA-256 + per-user salt + pepper
+ * - Session token ditandatangani dengan HMAC-SHA256
  */
 
 function handleLogin(payload) {
@@ -16,18 +19,62 @@ function handleLogin(payload) {
     var u = users[i];
     var matchUser = String(u.username || '').toLowerCase() === username ||
                     String(u.nip || '').toLowerCase() === username;
-    if (matchUser && String(u.password) === password) {
+
+    if (matchUser) {
+      var check = verifyPassword(password, u.password);
+      if (!check.valid) {
+        return errorResponse('Username/NIP atau password salah.', 401);
+      }
       if (String(u.status).toUpperCase() !== 'AKTIF') {
         return errorResponse('Akun Anda sedang nonaktif. Hubungi Admin.', 403);
       }
+
+      // Auto-upgrade password plaintext lama ke format hash SHA-256
+      if (check.needsRehash) {
+        updateRowByKey(SHEETS.USERS, 'id', u.id, {
+          password: hashPassword(password)
+        });
+      }
+
+      var safeUser = sanitizeUser(u);
       return okResponse({
-        user: sanitizeUser(u),
-        token: Utilities.base64Encode(u.id + ':' + new Date().getTime())
+        user: safeUser,
+        token: createSessionToken(safeUser)
       }, 'Login berhasil');
     }
   }
 
   return errorResponse('Username/NIP atau password salah.', 401);
+}
+
+function createSessionToken(user) {
+  var secret = getOrCreateScriptSecret('TOKEN_SECRET');
+  var payloadObj = {
+    uid: user.id,
+    role: user.role,
+    iat: new Date().getTime()
+  };
+  var payloadB64 = Utilities.base64EncodeWebSafe(JSON.stringify(payloadObj));
+  var sigBytes = Utilities.computeHmacSha256Signature(payloadB64, secret);
+  var sigB64 = Utilities.base64EncodeWebSafe(sigBytes);
+  return payloadB64 + '.' + sigB64;
+}
+
+function handleVerifySession(payload) {
+  var token = String((payload && payload.token) || '');
+  if (!token || token.indexOf('.') === -1) {
+    return errorResponse('Token sesi tidak valid.', 401);
+  }
+  var parts = token.split('.');
+  var secret = getOrCreateScriptSecret('TOKEN_SECRET');
+  var expectedSig = Utilities.base64EncodeWebSafe(
+    Utilities.computeHmacSha256Signature(parts[0], secret)
+  );
+  if (parts[1] !== expectedSig) {
+    return errorResponse('Tanda tangan token tidak valid.', 401);
+  }
+  var decoded = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0])).getDataAsString());
+  return okResponse({ valid: true, session: decoded });
 }
 
 function handleGetProfile(params) {
@@ -53,7 +100,9 @@ function handleUpdateProfile(payload) {
   if (payload.no_hp !== undefined) updates.no_hp = payload.no_hp;
   if (payload.divisi !== undefined) updates.divisi = payload.divisi;
   if (payload.jabatan !== undefined) updates.jabatan = payload.jabatan;
-  if (payload.password_baru) updates.password = payload.password_baru;
+  if (payload.password_baru) {
+    updates.password = hashPassword(payload.password_baru);
+  }
 
   var updated = updateRowByKey(SHEETS.USERS, 'id', userId, updates);
   if (!updated) return errorResponse('User tidak ditemukan.', 404);

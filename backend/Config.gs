@@ -256,15 +256,66 @@ function getOrCreateDriveFolder(parentFolder, name) {
 }
 
 /**
+ * Mengambil atau membuat secret acak di Script Properties (Brankas Rahasia).
+ */
+function getOrCreateScriptSecret(propKey) {
+  var props = PropertiesService.getScriptProperties();
+  var val = props.getProperty(propKey);
+  if (!val) {
+    val = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
+    props.setProperty(propKey, val);
+  }
+  return val;
+}
+
+function bytesToHex(bytes) {
+  return bytes.map(function (b) {
+    var v = (b < 0 ? b + 256 : b).toString(16);
+    return v.length === 1 ? '0' + v : v;
+  }).join('');
+}
+
+/**
+ * Hash password dengan random salt + pepper dari Script Properties (SHA-256).
+ * Format: sha256$<salt>$<hexDigest>
+ */
+function hashPassword(plainPassword, existingSalt) {
+  var pepper = getOrCreateScriptSecret('AUTH_PEPPER');
+  var salt = existingSalt || Utilities.getUuid().replace(/-/g, '').slice(0, 16);
+  var raw = salt + ':' + String(plainPassword) + ':' + pepper;
+  var digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, raw, Utilities.Charset.UTF_8);
+  return 'sha256$' + salt + '$' + bytesToHex(digest);
+}
+
+/**
+ * Memverifikasi password terhadap hash di sheet (mendukung migrasi dari plaintext lama).
+ */
+function verifyPassword(plainPassword, storedValue) {
+  var stored = String(storedValue || '');
+  if (stored.indexOf('sha256$') === 0) {
+    var parts = stored.split('$');
+    if (parts.length !== 3) return { valid: false, needsRehash: false };
+    var expected = hashPassword(plainPassword, parts[1]);
+    return { valid: expected === stored, needsRehash: false };
+  }
+  // Fallback untuk data lama yang belum di-hash: cocokkan lalu tandai untuk auto-hash
+  return { valid: stored === String(plainPassword), needsRehash: stored === String(plainPassword) };
+}
+
+/**
  * Jalankan fungsi ini SEKALI dari Apps Script Editor untuk membuat seluruh sheet + data awal.
  */
 function setupDatabase() {
+  // Pastikan secret di Script Properties sudah terbuat
+  getOrCreateScriptSecret('AUTH_PEPPER');
+  getOrCreateScriptSecret('TOKEN_SECRET');
+
   var sheetNames = Object.keys(SCHEMA);
   for (var i = 0; i < sheetNames.length; i++) {
     getOrCreateSheet(sheetNames[i]);
   }
 
-  // Seed Users jika masih kosong
+  // Seed Users jika masih kosong (password langsung di-hash)
   if (readRows(SHEETS.USERS).length === 0) {
     appendRow(SHEETS.USERS, {
       id: 'USR-001',
@@ -275,7 +326,7 @@ function setupDatabase() {
       jabatan: 'Staff Operasional',
       divisi: 'Umum & Logistik',
       no_hp: '6281234567890',
-      password: '123456',
+      password: hashPassword('123456'),
       role: 'karyawan',
       status: 'AKTIF',
       created_at: nowIso()
@@ -289,7 +340,7 @@ function setupDatabase() {
       jabatan: 'Kepala Bagian Umum',
       divisi: 'HRD & GA',
       no_hp: '6281111111111',
-      password: 'admin123',
+      password: hashPassword('admin123'),
       role: 'admin',
       status: 'AKTIF',
       created_at: nowIso()

@@ -86,12 +86,12 @@ function handleUpsertMaster(payload) {
   item.id = item.id || generateId(prefix);
   if (sheetName === SHEETS.USERS) {
     item.created_at = item.created_at || nowIso();
-    item.password = item.password || '123456';
+    item.password = hashPassword(item.password || '123456');
     item.role = item.role || 'karyawan';
     item.status = item.status || 'AKTIF';
   }
   appendRow(sheetName, item);
-  return okResponse(item, 'Data master berhasil ditambahkan');
+  return okResponse(sheetName === SHEETS.USERS ? sanitizeUser(item) : item, 'Data master berhasil ditambahkan');
 }
 
 function handleDeleteMaster(payload) {

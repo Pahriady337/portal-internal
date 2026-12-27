@@ -52,6 +52,8 @@ function doPost(e) {
       // Auth & Profil
       case 'login':
         return handleLogin(payload);
+      case 'verify_session':
+        return handleVerifySession(payload);
       case 'profile_update':
         return handleUpdateProfile(payload);
 

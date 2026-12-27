@@ -127,7 +127,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </header>
 
         <!-- Login Form -->
-        <form action="dashboard.html" method="get" class="flex flex-col gap-gutter-lg">
+        <form id="login-form" action="dashboard.html" method="get" class="flex flex-col gap-gutter-lg">
+          <div id="login-error" role="alert" hidden class="px-gutter-lg py-gutter-md rounded-control bg-error-bg text-error font-body text-body-sm border border-error/20"></div>
           <div class="flex flex-col gap-gutter-xs">
             <label for="username" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Username</label>
             <div class="relative">
@@ -150,8 +151,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center py-gutter-md px-gutter-xl rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg uppercase tracking-wide shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)] hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-2">
-            <span data-design-text-token="label-lg">MASUK</span>
+          <button id="login-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center py-gutter-md px-gutter-xl rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg uppercase tracking-wide shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)] hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-2 disabled:opacity-60">
+            <span id="login-submit-text" data-design-text-token="label-lg">MASUK</span>
           </button>
         </form>
       </section>
@@ -159,6 +160,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
+  <script src="js/api.js"></script>
   <script>
     (function () {
       var toggleBtn = document.getElementById('toggle-password');
@@ -174,9 +176,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan password' : 'Tampilkan password');
         });
       }
+
+      var form = document.getElementById('login-form');
+      var errorBox = document.getElementById('login-error');
+      var submitBtn = document.getElementById('login-submit');
+      var submitText = document.getElementById('login-submit-text');
+
+      if (form && window.PortalAPI) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var username = (document.getElementById('username').value || '').trim();
+          var password = document.getElementById('password').value || '';
+
+          errorBox.hidden = true;
+          errorBox.textContent = '';
+          submitBtn.disabled = true;
+          submitText.textContent = 'MEMVERIFIKASI...';
+
+          try {
+            var res = await window.PortalAPI.apiPost('login', {
+              username: username,
+              password: password
+            });
+            window.PortalAPI.saveSession(res.data);
+            var role = (res.data && res.data.user && res.data.user.role) || 'karyawan';
+            if (String(role).toLowerCase() === 'admin') {
+              window.location.href = 'portal-admin-dashboard-monitoring.html';
+            } else {
+              window.location.href = 'dashboard.html';
+            }
+          } catch (err) {
+            errorBox.textContent = err.message || 'Gagal login. Periksa koneksi atau kredensial Anda.';
+            errorBox.hidden = false;
+            submitBtn.disabled = false;
+            submitText.textContent = 'MASUK';
+          }
+        });
+      }
     })();
   </script>
-
 
   <script src="js/nav.js"></script>
 </body></html>
