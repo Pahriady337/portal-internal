@@ -122,13 +122,23 @@
           input.dataset.base64 = base64;
 
           if (label) {
+            // Sembunyikan ikon & teks placeholder agar foto mengisi penuh kotak garis putus-putus
+            Array.prototype.forEach.call(label.children, function (child) {
+              if (child.tagName !== 'INPUT' && !child.classList.contains('photo-preview-thumb')) {
+                child.classList.add('hidden');
+              }
+            });
+            label.classList.add('relative', 'overflow-hidden');
+            label.style.padding = '0';
+            label.style.minHeight = '160px';
+
             var oldPrev = label.querySelector('.photo-preview-thumb');
             if (oldPrev) oldPrev.remove();
             var prev = document.createElement('div');
-            prev.className = 'photo-preview-thumb mt-2 w-full flex flex-col items-center gap-1';
+            prev.className = 'photo-preview-thumb relative w-full h-48';
             prev.innerHTML =
-              '<img src="' + base64 + '" alt="Preview Foto" class="w-24 h-24 object-cover rounded-lg border border-border shadow-sm">' +
-              '<span class="text-[11px] font-semibold text-[#16A34A]">Foto siap diunggah</span>';
+              '<img src="' + base64 + '" alt="Preview Foto" class="w-full h-full object-cover block">' +
+              '<span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/65 text-white text-[11px] font-semibold backdrop-blur-[2px]">✓ Siap • Ketuk untuk ganti</span>';
             label.appendChild(prev);
           }
         } catch (err) {
