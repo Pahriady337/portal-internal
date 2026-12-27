@@ -27,17 +27,6 @@
         { file: 'perjalanan-dinas.html', title: 'Perjalanan Dinas', icon: 'flight_takeoff' },
         { file: 'laporan-dinas.html', title: 'Laporan Dinas', icon: 'description' }
       ]
-    },
-    {
-      label: 'Portal Admin',
-      items: [
-        { file: 'portal-admin-dashboard-monitoring.html', title: 'Dashboard Monitor', icon: 'monitoring' },
-        { file: 'portal-admin-approval-otomasi-dinas.html', title: 'Approval SPD & WA', icon: 'fact_check' },
-        { file: 'portal-admin-kelola-master-data.html', title: 'Manajemen User', icon: 'group' },
-        { file: 'portal-admin-konfigurasi-laporan.html', title: 'Laporan & Arsip Drive', icon: 'folder_shared' },
-        { file: 'portal-admin-log-keamanan.html', title: 'Log Keamanan', icon: 'shield_person' },
-        { file: 'portal-admin-akun.html', title: 'Akun Admin', icon: 'manage_accounts' }
-      ]
     }
   ];
 
