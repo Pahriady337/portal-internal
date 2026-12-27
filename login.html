@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — PORTAL INTERNAL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="819d458b3f148503===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'border': '#E5E7EB',
+        'brand-purple': '#7C3AED',
+        'brand-indigo': '#4F46E5',
+        'on-brand': '#FFFFFF',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        'primary-soft': '#F2EFFF',
+        'primary-tint': '#E2DFFF',
+        'secondary-soft': '#F7EDFF',
+        'warning-bg': '#FFEDE3',
+        'warning-text': '#6E3900',
+        'success-bg': '#C5FFC8',
+        'success-text': '#005320',
+        'success-dot': '#1CA64D',
+        'info-bg': '#EEF0FF',
+        'info-text': '#003EA8',
+        'info-dot': '#346EF6',
+        'neutral-dot': '#8A91A0',
+        'error': '#BA1A1A',
+        'error-bg': '#FFEDEA',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'control': '12px',
+        'card': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'stat': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'badge': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'stat-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'badge-xs': ['12px', { lineHeight: '12px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .bg-soft-grid {
+      background-image:
+        linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-center items-center px-page-margin py-section max-w-md mx-auto bg-background bg-soft-grid">
+
+    <main class="w-full">
+      <section aria-label="Masuk ke Portal Internal" class="w-full bg-surface border border-border rounded-card p-section shadow-[0_8px_24px_-4px_rgba(17,24,39,0.06)] flex flex-col gap-section">
+        <!-- Brand Header -->
+        <header class="flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-14 h-14 rounded-control border-2 border-brand-purple bg-primary-soft text-brand-purple flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">corporate_fare</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-text-primary uppercase tracking-wide" data-design-text-token="headline-lg">PORTAL INTERNAL</h1>
+            <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider text-pretty" data-design-text-token="label-sm">LAYANAN ASET, ARMADA &amp; DINAS</p>
+          </div>
+        </header>
+
+        <!-- Login Form -->
+        <form action="../dashboard/Dashboard.html" method="get" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="username" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Username</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">person</span>
+              <input id="username" name="username" type="text" autocomplete="username" placeholder="Masukkan username atau NIP" required class="w-full pl-10 pr-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md placeholder:text-text-secondary focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="password" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Password</label>
+              <a href="#lupa-password" class="font-label text-label-sm text-brand-purple hover:text-brand-indigo transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Lupa password?</a>
+            </div>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required class="w-full pl-10 pr-11 py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md placeholder:text-text-secondary focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              <button type="button" id="toggle-password" aria-label="Tampilkan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-sm text-text-secondary hover:text-brand-purple inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center py-gutter-md px-gutter-xl rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg uppercase tracking-wide shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)] hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">MASUK</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('toggle-password');
+      var passwordInput = document.getElementById('password');
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          var icon = toggleBtn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          }
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan password' : 'Tampilkan password');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

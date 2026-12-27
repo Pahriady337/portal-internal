@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Admin — Approval &amp; Otomasi Dinas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="819d458b3f148503===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'border': '#E5E7EB',
+        'brand-purple': '#7C3AED',
+        'brand-indigo': '#4F46E5',
+        'on-brand': '#FFFFFF',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        'primary-soft': '#F2EFFF',
+        'primary-tint': '#E2DFFF',
+        'secondary-soft': '#F7EDFF',
+        'warning-bg': '#FFEDE3',
+        'warning-text': '#6E3900',
+        'success-bg': '#C5FFC8',
+        'success-text': '#005320',
+        'success-dot': '#1CA64D',
+        'info-bg': '#EEF0FF',
+        'info-text': '#003EA8',
+        'info-dot': '#346EF6',
+        'neutral-dot': '#8A91A0',
+        'error': '#BA1A1A',
+        'error-bg': '#FFEDEA',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'control': '12px',
+        'card': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'stat': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'badge': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'stat-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'badge-xs': ['12px', { lineHeight: '12px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-background relative">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-10 h-10 rounded-control bg-surface text-text-primary hover:bg-background active:scale-[0.96] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+
+      <h1 class="font-title text-title-md text-text-primary uppercase tracking-wide text-center" data-design-text-token="title-md">PORTAL ADMIN</h1>
+
+      <div class="relative">
+        <button id="account-menu-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-label="Menu akun Admin" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-control bg-primary-soft text-brand-indigo hover:bg-primary-tint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+          <span class="w-7 h-7 rounded-sm bg-brand-indigo text-on-brand inline-flex items-center justify-center font-title text-title-sm" data-design-text-token="title-sm">A</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+
+        <div id="account-menu" role="menu" aria-label="Menu akun Admin" hidden class="absolute right-0 top-full mt-gutter-sm w-64 bg-surface border border-border rounded-card shadow-[0_10px_25px_-5px_rgba(17,24,39,0.12)] z-50 overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+            <span class="w-9 h-9 rounded-sm bg-background border border-border text-text-primary inline-flex items-center justify-center font-title text-title-sm shrink-0" data-design-text-token="title-sm">A</span>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">ADMIN GA / HRD</span>
+              <span class="font-body text-body-sm text-text-secondary truncate" data-design-text-token="body-sm">admin@perusahaan.co.id</span>
+            </div>
+          </div>
+          <div class="border-t border-border"></div>
+          <a href="../dashboard/Dashboard.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">swap_horiz</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Mode Karyawan</span>
+          </a>
+          <div class="border-t border-border"></div>
+          <a href="../login/Login.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-warning-bg/50 hover:text-warning-text transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">logout</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log Out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-28 flex flex-col gap-section">
+
+      <!-- Section 1: Approval Surat Perjalanan Dinas (SPD) -->
+      <section aria-label="Approval Surat Perjalanan Dinas" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Approval SPD</h2>
+          <span class="font-label text-label-sm text-brand-indigo tabular-nums" data-design-text-token="label-sm">4 menunggu</span>
+        </div>
+
+        <!-- Pending SPD Card 1 -->
+        <article class="spd-card bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-text-primary text-pretty" data-design-text-token="title-md">Rizky Ramadhan</h3>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Div. Sales • Tujuan: Balikpapan</p>
+            </div>
+            <span class="spd-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-warning-bg text-warning-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">MENUNGGU</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm p-gutter-md rounded-control bg-background border border-border">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Tanggal Dinas</span>
+              <span class="font-title text-title-sm text-text-primary tabular-nums" data-design-text-token="title-sm">28–30 Des 2026</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Keperluan</span>
+              <span class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Audit Klien Cabang</span>
+            </div>
+          </div>
+
+          <!-- Auto PDF Result (Revealed on Approve) -->
+          <div class="spd-pdf-box hidden p-gutter-md rounded-control bg-info-bg border border-border flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-info-text shrink-0" aria-hidden="true">picture_as_pdf</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-info-text truncate" data-design-text-token="label-sm">014/SPD/HRD-RJM/XII/2026</p>
+                <p class="font-body text-body-sm text-text-secondary truncate" data-design-text-token="body-sm">PDF SPD Otomatis (Google Docs)</p>
+              </div>
+            </div>
+            <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Siap</span>
+          </div>
+
+          <div class="spd-actions grid grid-cols-2 gap-gutter-md">
+            <button type="button" class="btn-reject py-gutter-sm px-gutter-md rounded-control bg-error-bg text-error font-label text-label-lg hover:opacity-90 transition-colors duration-state-change ease-state-change">Tolak</button>
+            <button type="button" class="btn-approve py-gutter-sm px-gutter-md rounded-control bg-brand-indigo text-on-brand font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">Setujui &amp; PDF</button>
+          </div>
+        </article>
+
+        <!-- Pending SPD Card 2 -->
+        <article class="spd-card bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-text-primary text-pretty" data-design-text-token="title-md">Dewi Lestari</h3>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Div. HRD • Tujuan: Banjarmasin</p>
+            </div>
+            <span class="spd-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-warning-bg text-warning-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">MENUNGGU</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm p-gutter-md rounded-control bg-background border border-border">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Tanggal Dinas</span>
+              <span class="font-title text-title-sm text-text-primary tabular-nums" data-design-text-token="title-sm">29 Des 2026</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Keperluan</span>
+              <span class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Rekrutmen Regional</span>
+            </div>
+          </div>
+
+          <div class="spd-pdf-box hidden p-gutter-md rounded-control bg-info-bg border border-border flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-info-text shrink-0" aria-hidden="true">picture_as_pdf</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-info-text truncate" data-design-text-token="label-sm">015/SPD/HRD-RJM/XII/2026</p>
+                <p class="font-body text-body-sm text-text-secondary truncate" data-design-text-token="body-sm">PDF SPD Otomatis (Google Docs)</p>
+              </div>
+            </div>
+            <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Siap</span>
+          </div>
+
+          <div class="spd-actions grid grid-cols-2 gap-gutter-md">
+            <button type="button" class="btn-reject py-gutter-sm px-gutter-md rounded-control bg-error-bg text-error font-label text-label-lg hover:opacity-90 transition-colors duration-state-change ease-state-change">Tolak</button>
+            <button type="button" class="btn-approve py-gutter-sm px-gutter-md rounded-control bg-brand-indigo text-on-brand font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">Setujui &amp; PDF</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section 2: Status Pengiriman & Resend WhatsApp HRD -->
+      <section aria-label="Status Pengiriman WhatsApp HRD" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Otomasi WhatsApp HRD</h2>
+          <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">SPD &amp; Laporan</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Failed WA Item with Resend Button -->
+          <article class="wa-item bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <h3 class="font-title text-title-sm text-text-primary text-pretty" data-design-text-token="title-sm">Laporan Hasil Dinas — PAHRIADY</h3>
+                <p class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">No. 012/SPD/XII/2026 • Tujuan: Palangka Raya</p>
+              </div>
+              <span class="wa-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-error-bg text-error font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">GAGAL</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-border">
+              <span class="wa-note font-body text-body-sm text-error" data-design-text-token="body-sm">Timeout gateway WA HRD</span>
+              <button type="button" class="btn-resend inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-control bg-brand-indigo text-on-brand font-label text-label-sm hover:opacity-95 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-sm">Kirim Ulang WA HRD</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Sent WA Item -->
+          <article class="wa-item bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <h3 class="font-title text-title-sm text-text-primary text-pretty" data-design-text-token="title-sm">PDF SPD — Andi Pratama</h3>
+                <p class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">No. 013/SPD/XII/2026 • Terkirim 26 Des, 14:20</p>
+              </div>
+              <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">TERKIRIM</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (4-tab Admin Shell) -->
+    <nav aria-label="Navigasi Portal Admin" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-border">
+      <div class="grid grid-cols-4 items-center">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Monitor</span>
+        </a>
+
+        <span aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-brand-indigo">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Approval</span>
+        </span>
+
+        <a href="../admin-master/AdminMaster.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Master</span>
+        </a>
+
+        <a href="../admin-sistem/AdminSistem.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Sistem</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var trigger = document.getElementById('account-menu-trigger');
+      var menu = document.getElementById('account-menu');
+      if (trigger && menu) {
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = !menu.hasAttribute('hidden');
+          if (isOpen) {
+            menu.setAttribute('hidden', '');
+            trigger.setAttribute('aria-expanded', 'false');
+          } else {
+            menu.removeAttribute('hidden');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (!menu.contains(e.target) && !trigger.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Interactive SPD Approval + Auto PDF reveal
+      document.querySelectorAll('.spd-card').forEach(function (card) {
+        var approveBtn = card.querySelector('.btn-approve');
+        var rejectBtn = card.querySelector('.btn-reject');
+        var badge = card.querySelector('.spd-badge');
+        var pdfBox = card.querySelector('.spd-pdf-box');
+        var actions = card.querySelector('.spd-actions');
+
+        if (approveBtn) {
+          approveBtn.addEventListener('click', function () {
+            if (badge) {
+              badge.textContent = 'DISETUJUI';
+              badge.className = 'spd-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase';
+            }
+            if (pdfBox) pdfBox.classList.remove('hidden');
+            if (actions) actions.classList.add('hidden');
+          });
+        }
+
+        if (rejectBtn) {
+          rejectBtn.addEventListener('click', function () {
+            if (badge) {
+              badge.textContent = 'DITOLAK';
+              badge.className = 'spd-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-error-bg text-error font-badge text-badge-xs uppercase';
+            }
+            if (actions) actions.classList.add('hidden');
+          });
+        }
+      });
+
+      // Interactive Resend WA HRD
+      document.querySelectorAll('.btn-resend').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.wa-item');
+          var badge = item ? item.querySelector('.wa-badge') : null;
+          var note = item ? item.querySelector('.wa-note') : null;
+          if (badge) {
+            badge.textContent = 'TERKIRIM';
+            badge.className = 'wa-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase';
+          }
+          if (note) {
+            note.textContent = 'Berhasil dikirim ulang ke WA HRD';
+            note.className = 'wa-note font-body text-body-sm text-success-text';
+          }
+          btn.classList.add('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

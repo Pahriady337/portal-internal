@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PORTAL INTERNAL — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="819d458b3f148503===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'border': '#E5E7EB',
+        'brand-purple': '#7C3AED',
+        'brand-indigo': '#4F46E5',
+        'on-brand': '#FFFFFF',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        'primary-soft': '#F2EFFF',
+        'primary-tint': '#E2DFFF',
+        'secondary-soft': '#F7EDFF',
+        'warning-bg': '#FFEDE3',
+        'warning-text': '#6E3900',
+        'success-bg': '#C5FFC8',
+        'success-text': '#005320',
+        'success-dot': '#1CA64D',
+        'info-bg': '#EEF0FF',
+        'info-text': '#003EA8',
+        'info-dot': '#346EF6',
+        'neutral-dot': '#8A91A0',
+        'error': '#BA1A1A',
+        'error-bg': '#FFEDEA',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'control': '12px',
+        'card': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'stat': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'badge': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'stat-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'badge-xs': ['12px', { lineHeight: '12px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-background relative">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-10 h-10 rounded-control bg-surface text-text-primary hover:bg-background active:scale-[0.96] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+
+      <h1 class="font-title text-title-md text-text-primary uppercase tracking-wide text-center" data-design-text-token="title-md">PORTAL INTERNAL</h1>
+
+      <div class="relative">
+        <button id="account-menu-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-label="Menu akun PAHRIADY" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-control bg-primary-soft text-brand-indigo hover:bg-primary-tint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+          <span class="w-7 h-7 rounded-sm bg-brand-indigo text-on-brand inline-flex items-center justify-center font-title text-title-sm" data-design-text-token="title-sm">P</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+
+        <div id="account-menu" role="menu" aria-label="Menu akun" hidden class="absolute right-0 top-full mt-gutter-sm w-64 bg-surface border border-border rounded-card shadow-[0_10px_25px_-5px_rgba(17,24,39,0.12)] z-50 overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+            <span class="w-9 h-9 rounded-sm bg-background border border-border text-text-primary inline-flex items-center justify-center font-title text-title-sm shrink-0" data-design-text-token="title-sm">P</span>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">PAHRIADY</span>
+              <span class="font-body text-body-sm text-text-secondary truncate" data-design-text-token="body-sm">pahriady@perusahaan.co.id</span>
+            </div>
+          </div>
+
+          <div class="border-t border-border"></div>
+
+          <a href="../pengaturan/Pengaturan.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:bg-background">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pengaturan</span>
+          </a>
+
+          <div class="border-t border-border"></div>
+
+          <a href="../login/Login.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-warning-bg/50 hover:text-warning-text transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:bg-warning-bg/50">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">logout</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log Out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-xl pb-24 flex flex-col gap-section">
+
+      <!-- Hero Welcome Banner -->
+      <section aria-label="Sambutan Karyawan">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-card bg-gradient-to-br from-brand-purple to-brand-indigo p-gutter-xl text-on-brand shadow-[0_10px_25px_-5px_rgba(79,70,229,0.28)] flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-on-brand text-balance flex items-center gap-gutter-sm" data-design-text-token="headline-lg">
+              <span>Selamat Datang, PAHRIADY</span>
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">waving_hand</span>
+            </h2>
+            <p class="font-body text-body-md text-on-brand/90 text-pretty" data-design-text-token="body-md">Aplikasi Layanan Internal Karyawan. Kelola pengajuan ATK, peminjaman barang, mobil kantor, dan perjalanan dinas Anda dalam satu tempat.</p>
+          </header>
+          <footer class="pt-gutter-xs">
+            <a href="../layanan/Layanan.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-pill bg-surface text-brand-purple font-label text-label-lg shadow-sm hover:bg-primary-soft active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-brand">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Buat Pengajuan Baru</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Quick Stats Row -->
+      <section aria-label="Ringkasan Layanan" class="grid grid-cols-2 gap-gutter-md items-stretch">
+
+        <!-- Card 1: Penerimaan ATK -->
+        <a href="../penerimaan-atk/PenerimaanAtk.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] hover:border-brand-indigo/40 transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+          <div class="w-10 h-10 rounded-control bg-primary-soft text-brand-purple flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-sm text-text-secondary uppercase" data-design-text-token="label-sm">PENERIMAAN ATK</h3>
+            <p class="font-stat text-stat-lg text-text-primary tabular-nums" data-design-text-token="stat-lg">3</p>
+            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Transaksi Selesai</p>
+          </div>
+        </a>
+
+        <!-- Card 2: Pinjam Barang -->
+        <a href="../pinjam-barang/PinjamBarang.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] hover:border-brand-indigo/40 transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+          <div class="w-10 h-10 rounded-control bg-primary-soft text-brand-purple flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">devices</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-sm text-text-secondary uppercase" data-design-text-token="label-sm">PINJAM BARANG</h3>
+            <p class="font-stat text-stat-lg text-text-primary tabular-nums" data-design-text-token="stat-lg">1</p>
+            <div class="flex items-center gap-gutter-xs">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Aktif" class="inline-block w-2 h-2 rounded-pill bg-success-dot shrink-0"></span>
+              <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Sedang Dipinjam</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3: Mobil Kantor -->
+        <a href="../form-mobil-kantor/FormMobilKantor.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] hover:border-brand-indigo/40 transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+          <div class="w-10 h-10 rounded-control bg-primary-soft text-brand-purple flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_car</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-sm text-text-secondary uppercase" data-design-text-token="label-sm">MOBIL KANTOR</h3>
+            <p class="font-headline text-headline-md text-text-primary tabular-nums" data-design-text-token="headline-md">1 Dipinjam</p>
+            <div class="flex items-center gap-gutter-xs">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Jadwal kembali hari ini" class="inline-block w-2 h-2 rounded-pill bg-info-dot shrink-0"></span>
+              <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">(Kembali Hari Ini)</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4: Perjalanan Dinas -->
+        <a href="../perjalanan-dinas/PerjalananDinas.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] hover:border-brand-indigo/40 transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+          <div class="w-10 h-10 rounded-control bg-primary-soft text-brand-purple flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flight_takeoff</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-sm text-text-secondary uppercase" data-design-text-token="label-sm">PERJALANAN DINAS</h3>
+            <p class="font-title text-title-sm text-text-primary tabular-nums text-pretty" data-design-text-token="title-sm">2 Selesai, 0 Menunggu Approval</p>
+          </div>
+        </a>
+
+      </section>
+
+      <!-- Recent Activity Section -->
+      <section aria-label="Aktivitas Terkini" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Aktivitas Terkini</h2>
+          <a href="../riwayat/Riwayat.html" class="font-label text-label-lg text-brand-purple hover:text-brand-indigo transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo rounded-sm" data-design-text-token="label-lg">Lihat Semua</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+
+          <!-- Item 1 -->
+          <a href="../form-pengembalian-mobil/FormPengembalianMobil.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] hover:border-brand-indigo/40 transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-sm text-text-primary text-pretty" data-design-text-token="title-sm">Peminjaman Mobil - Avanza KH 1234 XX</h3>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-warning-bg text-warning-text font-badge text-badge-xs uppercase">
+                <span data-design-text-token="badge-xs">SEDANG DIPINJAM</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-xs text-text-secondary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+              <p class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">27 Des 2026, 08:30</p>
+            </div>
+          </a>
+
+          <!-- Item 2 -->
+          <a href="../penerimaan-atk/PenerimaanAtk.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] hover:border-brand-indigo/40 transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-sm text-text-primary text-pretty" data-design-text-token="title-sm">Penerimaan ATK - Pulpen &amp; Kertas A4</h3>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase">
+                <span data-design-text-token="badge-xs">SELESAI</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-xs text-text-secondary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+              <p class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">26 Des 2026</p>
+            </div>
+          </a>
+
+          <!-- Item 3 -->
+          <a href="../laporan-dinas/LaporanDinas.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] hover:border-brand-indigo/40 transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-sm text-text-primary text-pretty" data-design-text-token="title-sm">Surat Perjalanan Dinas - Jakarta</h3>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-info-bg text-info-text font-badge text-badge-xs uppercase">
+                <span data-design-text-token="badge-xs">DISETUJUI (WA HRD)</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-xs text-text-secondary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+              <p class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">25 Des 2026</p>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-border px-gutter-md py-gutter-sm">
+      <div class="grid grid-cols-4 items-center gap-gutter-xs">
+        <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-brand-indigo">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+
+        <a href="../layanan/Layanan.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-text-secondary hover:text-brand-indigo transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Layanan</span>
+        </a>
+
+        <a href="../riwayat/Riwayat.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-text-secondary hover:text-brand-indigo transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Riwayat</span>
+        </a>
+
+        <a href="../pengaturan/Pengaturan.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-text-secondary hover:text-brand-indigo transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Akun</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var accountTrigger = document.getElementById('account-menu-trigger');
+      var accountMenu = document.getElementById('account-menu');
+      if (accountTrigger && accountMenu) {
+        accountTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = !accountMenu.hasAttribute('hidden');
+          if (isOpen) {
+            accountMenu.setAttribute('hidden', '');
+            accountTrigger.setAttribute('aria-expanded', 'false');
+          } else {
+            accountMenu.removeAttribute('hidden');
+            accountTrigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!accountMenu.hasAttribute('hidden') && !accountMenu.contains(e.target) && !accountTrigger.contains(e.target)) {
+            accountMenu.setAttribute('hidden', '');
+            accountTrigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Pengembalian Mobil Kantor — PORTAL INTERNAL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="819d458b3f148503===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'border': '#E5E7EB',
+        'brand-purple': '#7C3AED',
+        'brand-indigo': '#4F46E5',
+        'on-brand': '#FFFFFF',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        'primary-soft': '#F2EFFF',
+        'primary-tint': '#E2DFFF',
+        'secondary-soft': '#F7EDFF',
+        'warning-bg': '#FFEDE3',
+        'warning-text': '#6E3900',
+        'success-bg': '#C5FFC8',
+        'success-text': '#005320',
+        'success-dot': '#1CA64D',
+        'info-bg': '#EEF0FF',
+        'info-text': '#003EA8',
+        'info-dot': '#346EF6',
+        'neutral-dot': '#8A91A0',
+        'error': '#BA1A1A',
+        'error-bg': '#FFEDEA',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'control': '12px',
+        'card': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'stat': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'badge': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'stat-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'badge-xs': ['12px', { lineHeight: '12px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .fuel-gauge-lcd {
+      background-color: #FFFFFF;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #E5E7EB;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      user-select: none;
+      font-family: "Courier New", Courier, monospace;
+      width: 100%;
+    }
+    .fuel-gauge-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+    .fuel-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding-left: 24px;
+    }
+    .fuel-arrow {
+      width: 0;
+      height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-right: 9px solid #1F2937;
+    }
+    .fuel-pump {
+      width: 18px;
+      height: 20px;
+      fill: #1F2937;
+    }
+    .fuel-bar-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      width: 100%;
+    }
+    .fuel-label {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 0.9;
+      color: #1F2937;
+      flex-shrink: 0;
+    }
+    .fuel-bars-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
+    }
+    .fuel-bars {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+    .fuel-seg {
+      width: 100%;
+      height: 36px;
+      background-color: #E5E7EB;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .fuel-seg.active {
+      background-color: #1F2937;
+    }
+    .fuel-scale {
+      position: relative;
+      height: 4px;
+      border-top: 2px solid #1F2937;
+      display: flex;
+      justify-content: space-between;
+    }
+    .fuel-scale::before,
+    .fuel-scale::after,
+    .fuel-scale span {
+      content: "";
+      display: block;
+      width: 2px;
+      height: 5px;
+      background-color: #1F2937;
+      margin-top: -4px;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-background relative">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../dashboard/Dashboard.html" aria-label="Kembali ke Dashboard" class="inline-flex items-center justify-center w-10 h-10 rounded-control bg-surface text-text-primary hover:bg-background active:scale-[0.96] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 class="font-title text-title-md text-text-primary text-center text-pretty" data-design-text-token="title-md">Form Pengembalian Mobil Kantor</h1>
+
+      <div class="w-10 h-10 shrink-0" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main Form Content -->
+    <main class="flex-1 px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Tab Pills: Pinjam / Kembalikan -->
+      <nav aria-label="Menu Mobil Kantor" class="bg-surface border border-border rounded-pill p-gutter-xs grid grid-cols-2 gap-gutter-xs shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)]">
+        <a href="../form-mobil-kantor/FormMobilKantor.html" class="py-gutter-sm px-gutter-md rounded-pill text-text-secondary hover:text-text-primary font-label text-label-lg text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+          <span data-design-text-token="label-lg">Pinjam Mobil</span>
+        </a>
+
+        <span aria-current="page" class="py-gutter-sm px-gutter-md rounded-pill bg-background text-brand-indigo font-label text-label-lg text-center">
+          <span data-design-text-token="label-lg">Kembalikan Mobil</span>
+        </span>
+      </nav>
+
+      <form action="../dashboard/Dashboard.html" method="get" class="flex flex-col gap-section">
+
+        <!-- Active Loan Summary Card -->
+        <section aria-label="Ringkasan Peminjaman Aktif" class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-control bg-primary-soft text-brand-indigo flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">directions_car</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Toyota Avanza — KH 1234 XX</p>
+                <p class="font-body text-body-sm text-text-secondary truncate" data-design-text-token="body-sm">PAHRIADY • Kunjungan Cabang</p>
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-warning-bg text-warning-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">DIPINJAM</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-border">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">KM Awal</span>
+              <span class="font-title text-title-sm text-text-primary tabular-nums" data-design-text-token="title-sm">45.210 km</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Bensin Awal</span>
+              <span class="font-title text-title-sm text-text-primary tabular-nums" data-design-text-token="title-sm">6 / 8 Bar</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Return Details Card -->
+        <section aria-label="Detail Pengembalian Unit" class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="km-akhir" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">KM Akhir</label>
+            <div class="relative">
+              <input id="km-akhir" name="km_akhir" type="number" inputmode="numeric" placeholder="45340" required class="w-full pl-gutter-lg pr-12 py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md tabular-nums placeholder:text-text-secondary focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+              <span class="font-label text-label-sm text-text-secondary absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" data-design-text-token="label-sm">KM</span>
+            </div>
+          </div>
+
+          <!-- 8 Bar Bensin Akhir -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label class="font-label text-label-lg text-text-primary flex items-center gap-gutter-xs" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-[18px] text-brand-purple" aria-hidden="true">local_gas_station</span>
+                <span>Indikator Bensin Akhir</span>
+              </label>
+              <span id="fuel-readout" class="font-label text-label-sm text-brand-indigo tabular-nums" data-design-text-token="label-sm">5 / 8 Bar</span>
+            </div>
+            <input type="hidden" id="bensin-bar" name="bensin_bar_akhir" value="5">
+            <div class="fuel-gauge-lcd" role="radiogroup" aria-label="Indikator bar bensin akhir 8 segmen LCD">
+              <div class="fuel-gauge-inner">
+                <!-- Baris atas: panah kiri & ikon pompa bensin -->
+                <div class="fuel-icon-row">
+                  <div class="fuel-arrow" aria-hidden="true"></div>
+                  <svg class="fuel-pump" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-4-5H6a1 1 0 0 0-1 1v13H4v2h12v-2h-1v-6h1a1 1 0 0 1 1 1v3a2 2 0 1 0 4 0V9.5a2 2 0 0 0-.59-1.41l-2.12-2.12-1.41 1.41L18.5 9h-1.5a1 1 0 0 0-1 1v2h-1V6a1 1 0 0 0-1-1Zm-1 6H7V7h6v4Z"></path></svg>
+                </div>
+                <!-- Baris utama: E, 8 segmen bar bensin, dan F -->
+                <div class="fuel-bar-row">
+                  <span class="fuel-label">E</span>
+                  <div class="fuel-bars-wrapper">
+                    <div class="fuel-bars" id="fuelBars">
+                      <button type="button" role="radio" aria-checked="true" aria-label="1 dari 8 bar" class="fuel-seg active" data-index="1"></button>
+                      <button type="button" role="radio" aria-checked="true" aria-label="2 dari 8 bar" class="fuel-seg active" data-index="2"></button>
+                      <button type="button" role="radio" aria-checked="true" aria-label="3 dari 8 bar" class="fuel-seg active" data-index="3"></button>
+                      <button type="button" role="radio" aria-checked="true" aria-label="4 dari 8 bar" class="fuel-seg active" data-index="4"></button>
+                      <button type="button" role="radio" aria-checked="true" aria-label="5 dari 8 bar" class="fuel-seg active" data-index="5"></button>
+                      <button type="button" role="radio" aria-checked="false" aria-label="6 dari 8 bar" class="fuel-seg" data-index="6"></button>
+                      <button type="button" role="radio" aria-checked="false" aria-label="7 dari 8 bar" class="fuel-seg" data-index="7"></button>
+                      <button type="button" role="radio" aria-checked="false" aria-label="8 dari 8 bar" class="fuel-seg" data-index="8"></button>
+                    </div>
+                    <!-- Garis skala di bawah bar (awal, tengah, akhir) -->
+                    <div class="fuel-scale" aria-hidden="true"><span></span></div>
+                  </div>
+                  <span class="fuel-label">F</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="kondisi-unit" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Kondisi Kendaraan</label>
+            <select id="kondisi-unit" name="kondisi_unit" required class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+              <option value="baik">Baik &amp; Bersih</option>
+              <option value="perlu_cuci">Perlu Cuci / Pembersihan</option>
+              <option value="kendala">Ada Kendala / Kerusakan</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="catatan-pengembalian" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Catatan Pengembalian (Opsional)</label>
+            <textarea id="catatan-pengembalian" name="catatan_pengembalian" rows="2" placeholder="Contoh: Kunci &amp; STNK diserahkan ke pos keamanan / GA" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md placeholder:text-text-secondary focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none"></textarea>
+          </div>
+        </section>
+
+        <!-- 4-Direction Photo Upload Grid -->
+        <section aria-label="Dokumentasi Foto Pengembalian 4 Arah" class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Foto Kondisi Pengembalian (4 Arah)</h2>
+            <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Unggah foto kondisi bodi kendaraan setelah selesai digunakan.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <label for="foto-depan" class="h-full border-2 border-dashed border-border rounded-control bg-background hover:border-brand-purple hover:bg-primary-soft/40 p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center cursor-pointer transition-colors duration-state-change ease-state-change">
+              <input id="foto-depan" name="foto_depan" type="file" accept="image/*" capture="environment" class="sr-only">
+              <span class="w-10 h-10 rounded-control bg-primary-soft text-brand-purple flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_camera</span>
+              </span>
+              <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Foto Depan</span>
+            </label>
+
+            <label for="foto-belakang" class="h-full border-2 border-dashed border-border rounded-control bg-background hover:border-brand-purple hover:bg-primary-soft/40 p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center cursor-pointer transition-colors duration-state-change ease-state-change">
+              <input id="foto-belakang" name="foto_belakang" type="file" accept="image/*" capture="environment" class="sr-only">
+              <span class="w-10 h-10 rounded-control bg-primary-soft text-brand-purple flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_camera</span>
+              </span>
+              <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Foto Belakang</span>
+            </label>
+
+            <label for="foto-kanan" class="h-full border-2 border-dashed border-border rounded-control bg-background hover:border-brand-purple hover:bg-primary-soft/40 p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center cursor-pointer transition-colors duration-state-change ease-state-change">
+              <input id="foto-kanan" name="foto_kanan" type="file" accept="image/*" capture="environment" class="sr-only">
+              <span class="w-10 h-10 rounded-control bg-primary-soft text-brand-purple flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_camera</span>
+              </span>
+              <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Foto Kanan</span>
+            </label>
+
+            <label for="foto-kiri" class="h-full border-2 border-dashed border-border rounded-control bg-background hover:border-brand-purple hover:bg-primary-soft/40 p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center cursor-pointer transition-colors duration-state-change ease-state-change">
+              <input id="foto-kiri" name="foto_kiri" type="file" accept="image/*" capture="environment" class="sr-only">
+              <span class="w-10 h-10 rounded-control bg-primary-soft text-brand-purple flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_camera</span>
+              </span>
+              <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Foto Kiri</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Detail Foto Kerusakan (Opsional, Maks. 4) -->
+        <section aria-label="Detail Foto Kerusakan" class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-warning-text shrink-0" aria-hidden="true">warning</span>
+                <h2 class="font-title text-title-sm text-text-primary text-pretty" data-design-text-token="title-sm">Detail Foto Kerusakan</h2>
+              </div>
+              <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-warning-bg text-warning-text font-badge text-badge-xs" data-design-text-token="badge-xs">Opsional (Maks. 4)</span>
+            </div>
+            <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Tambahkan foto close-up jika terdapat lecet, baret, penyok, atau kerusakan baru pada kendaraan saat dikembalikan.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <label for="foto-kerusakan-1" class="h-full border-2 border-dashed border-border rounded-control bg-background hover:border-brand-purple hover:bg-primary-soft/40 p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center cursor-pointer transition-colors duration-state-change ease-state-change">
+              <input id="foto-kerusakan-1" name="foto_kerusakan_1" type="file" accept="image/*" capture="environment" class="sr-only">
+              <span class="w-10 h-10 rounded-control bg-warning-bg text-warning-text flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_a_photo</span>
+              </span>
+              <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Kerusakan 1</span>
+            </label>
+
+            <label for="foto-kerusakan-2" class="h-full border-2 border-dashed border-border rounded-control bg-background hover:border-brand-purple hover:bg-primary-soft/40 p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center cursor-pointer transition-colors duration-state-change ease-state-change">
+              <input id="foto-kerusakan-2" name="foto_kerusakan_2" type="file" accept="image/*" capture="environment" class="sr-only">
+              <span class="w-10 h-10 rounded-control bg-warning-bg text-warning-text flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_a_photo</span>
+              </span>
+              <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Kerusakan 2</span>
+            </label>
+
+            <label for="foto-kerusakan-3" class="h-full border-2 border-dashed border-border rounded-control bg-background hover:border-brand-purple hover:bg-primary-soft/40 p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center cursor-pointer transition-colors duration-state-change ease-state-change">
+              <input id="foto-kerusakan-3" name="foto_kerusakan_3" type="file" accept="image/*" capture="environment" class="sr-only">
+              <span class="w-10 h-10 rounded-control bg-warning-bg text-warning-text flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_a_photo</span>
+              </span>
+              <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Kerusakan 3</span>
+            </label>
+
+            <label for="foto-kerusakan-4" class="h-full border-2 border-dashed border-border rounded-control bg-background hover:border-brand-purple hover:bg-primary-soft/40 p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center cursor-pointer transition-colors duration-state-change ease-state-change">
+              <input id="foto-kerusakan-4" name="foto_kerusakan_4" type="file" accept="image/*" capture="environment" class="sr-only">
+              <span class="w-10 h-10 rounded-control bg-warning-bg text-warning-text flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_a_photo</span>
+              </span>
+              <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Kerusakan 4</span>
+            </label>
+          </div>
+        </section>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center py-gutter-md px-gutter-xl rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)] hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+          <span data-design-text-token="label-lg">Konfirmasi Pengembalian</span>
+        </button>
+
+      </form>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var segments = document.querySelectorAll('.fuel-seg');
+      var readout = document.getElementById('fuel-readout');
+      var hiddenInput = document.getElementById('bensin-bar');
+
+      segments.forEach(function (seg, idx) {
+        seg.addEventListener('click', function () {
+          var isCurrentlyLastActive =
+            seg.classList.contains('active') &&
+            (idx === segments.length - 1 || !segments[idx + 1].classList.contains('active'));
+          var targetLevel = isCurrentlyLastActive ? idx : idx + 1;
+
+          if (hiddenInput) hiddenInput.value = String(targetLevel);
+          if (readout) readout.textContent = targetLevel + ' / 8 Bar';
+
+          segments.forEach(function (s, i) {
+            var active = i < targetLevel;
+            s.classList.toggle('active', active);
+            s.setAttribute('aria-checked', active ? 'true' : 'false');
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

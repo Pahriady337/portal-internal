@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Admin — Konfigurasi &amp; Laporan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="819d458b3f148503===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8F9FA',
+        'surface': '#FFFFFF',
+        'border': '#E5E7EB',
+        'brand-purple': '#7C3AED',
+        'brand-indigo': '#4F46E5',
+        'on-brand': '#FFFFFF',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        'primary-soft': '#F2EFFF',
+        'primary-tint': '#E2DFFF',
+        'secondary-soft': '#F7EDFF',
+        'warning-bg': '#FFEDE3',
+        'warning-text': '#6E3900',
+        'success-bg': '#C5FFC8',
+        'success-text': '#005320',
+        'success-dot': '#1CA64D',
+        'info-bg': '#EEF0FF',
+        'info-text': '#003EA8',
+        'info-dot': '#346EF6',
+        'neutral-dot': '#8A91A0',
+        'error': '#BA1A1A',
+        'error-bg': '#FFEDEA',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'control': '12px',
+        'card': '16px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'stat': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'badge': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'stat-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'badge-xs': ['12px', { lineHeight: '12px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-background relative">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-10 h-10 rounded-control bg-surface text-text-primary hover:bg-background active:scale-[0.96] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+
+      <h1 class="font-title text-title-md text-text-primary uppercase tracking-wide text-center" data-design-text-token="title-md">PORTAL ADMIN</h1>
+
+      <div class="relative">
+        <button id="account-menu-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-label="Menu akun Admin" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-control bg-primary-soft text-brand-indigo hover:bg-primary-tint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+          <span class="w-7 h-7 rounded-sm bg-brand-indigo text-on-brand inline-flex items-center justify-center font-title text-title-sm" data-design-text-token="title-sm">A</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+
+        <div id="account-menu" role="menu" aria-label="Menu akun Admin" hidden class="absolute right-0 top-full mt-gutter-sm w-64 bg-surface border border-border rounded-card shadow-[0_10px_25px_-5px_rgba(17,24,39,0.12)] z-50 overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+            <span class="w-9 h-9 rounded-sm bg-background border border-border text-text-primary inline-flex items-center justify-center font-title text-title-sm shrink-0" data-design-text-token="title-sm">A</span>
+            <div class="min-w-0 flex flex-col">
+              <span class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">ADMIN GA / HRD</span>
+              <span class="font-body text-body-sm text-text-secondary truncate" data-design-text-token="body-sm">admin@perusahaan.co.id</span>
+            </div>
+          </div>
+          <div class="border-t border-border"></div>
+          <a href="../dashboard/Dashboard.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">swap_horiz</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Mode Karyawan</span>
+          </a>
+          <div class="border-t border-border"></div>
+          <a href="../login/Login.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-warning-bg/50 hover:text-warning-text transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">logout</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log Out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-28 flex flex-col gap-section">
+
+      <!-- Section 1: Pengaturan Integrasi WA HRD (Config) -->
+      <section aria-label="Pengaturan Integrasi WA HRD" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Integrasi WA HRD</h2>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">AKTIF</span>
+        </div>
+
+        <form id="wa-config-form" class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="hrd-wa-number" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Nomor WhatsApp HRD (HRD_WA_NUMBER)</label>
+            <input id="hrd-wa-number" name="hrd_wa_number" type="tel" value="+62 812-3456-7890" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md tabular-nums focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="wa-gateway-url" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Endpoint WA Gateway</label>
+            <input id="wa-gateway-url" name="wa_gateway_url" type="url" value="https://api.wagateway.internal/v1/send" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="wa-token" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Token / API Key Gateway</label>
+            <input id="wa-token" name="wa_token" type="password" value="••••••••••••••••••••" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+          </div>
+
+          <div id="config-saved-banner" hidden class="p-gutter-md rounded-control bg-success-bg text-success-text font-label text-label-sm flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Konfigurasi WA HRD berhasil disimpan.</span>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center py-gutter-md px-gutter-xl rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)] hover:opacity-95 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Simpan Konfigurasi</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Section 2: Ekspor & Arsip Laporan (4 Modul) -->
+      <section aria-label="Ekspor dan Arsip Laporan" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Ekspor &amp; Arsip Laporan</h2>
+          <span class="font-label text-label-sm text-brand-indigo tabular-nums" data-design-text-token="label-sm">Des 2026</span>
+        </div>
+
+        <!-- Monthly Export Card -->
+        <div class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Rekap Bulanan 4 Modul</h3>
+            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">ATK, Pinjam Barang, Armada, Dinas</p>
+          </div>
+          <button type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-control bg-primary-soft text-brand-indigo font-label text-label-sm hover:bg-primary-tint transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-sm">Unduh Rekap</span>
+          </button>
+        </div>
+
+        <!-- Archive Links List -->
+        <div class="flex flex-col gap-gutter-md">
+          <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-control bg-info-bg text-info-text flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">picture_as_pdf</span>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Arsip PDF SPD</h3>
+                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Google Docs • 15 dokumen</p>
+              </div>
+            </div>
+            <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka</span>
+          </article>
+
+          <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-control bg-primary-soft text-brand-purple flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Arsip PDF Laporan Dinas</h3>
+                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Google Docs • 12 laporan</p>
+              </div>
+            </div>
+            <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka</span>
+          </article>
+
+          <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-control bg-warning-bg text-warning-text flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Folder Foto Google Drive</h3>
+                <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Foto 4 Arah Armada &amp; ATK</p>
+              </div>
+            </div>
+            <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka Drive</span>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (4-tab Admin Shell) -->
+    <nav aria-label="Navigasi Portal Admin" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-border">
+      <div class="grid grid-cols-4 items-center">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Monitor</span>
+        </a>
+
+        <a href="../admin-approval/AdminApproval.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Approval</span>
+        </a>
+
+        <a href="../admin-master/AdminMaster.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Master</span>
+        </a>
+
+        <span aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-brand-indigo">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Sistem</span>
+        </span>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var trigger = document.getElementById('account-menu-trigger');
+      var menu = document.getElementById('account-menu');
+      if (trigger && menu) {
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = !menu.hasAttribute('hidden');
+          if (isOpen) {
+            menu.setAttribute('hidden', '');
+            trigger.setAttribute('aria-expanded', 'false');
+          } else {
+            menu.removeAttribute('hidden');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (!menu.contains(e.target) && !trigger.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var configForm = document.getElementById('wa-config-form');
+      var savedBanner = document.getElementById('config-saved-banner');
+      if (configForm && savedBanner) {
+        configForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          savedBanner.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
