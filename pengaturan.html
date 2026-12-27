@@ -90,51 +90,57 @@
         </div>
       </section>
 
-      <!-- Kartu Kontak & Data Karyawan (di bawah Username) -->
+      <!-- Kartu Kontak (Username & Email) + Data Karyawan Lengkap -->
       <section aria-label="Data Karyawan" class="flex flex-col gap-gutter-md">
         <div class="bg-surface border border-border rounded-card divide-y divide-border shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] overflow-hidden">
           <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
             <div>
-              <p id="info-phone" class="font-title text-title-sm text-text-primary tabular-nums">+62 812-3456-7890</p>
-              <p class="font-body text-body-sm text-text-secondary">Ponsel / WhatsApp</p>
+              <p id="info-username" class="font-title text-title-sm text-text-primary">@pahriady</p>
+              <p class="font-body text-body-sm text-text-secondary">Username</p>
             </div>
             <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" id="info-status">AKTIF</span>
           </div>
 
           <div class="px-gutter-lg py-gutter-md">
-            <p id="info-username" class="font-title text-title-sm text-text-primary">@pahriady</p>
-            <p class="font-body text-body-sm text-text-secondary">Username</p>
-          </div>
-
-          <div class="px-gutter-lg py-gutter-md">
             <p id="info-email" class="font-title text-title-sm text-text-primary">pahriady@perusahaan.co.id</p>
-            <p class="font-body text-body-sm text-text-secondary">Email Kantor</p>
+            <p class="font-body text-body-sm text-text-secondary">Email</p>
           </div>
         </div>
 
-        <!-- Detail Data Karyawan -->
-        <article class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between">
-            <h3 class="font-title text-title-md text-text-primary">Data Karyawan</h3>
-            <span id="info-nip" class="font-label text-label-sm text-brand-indigo tabular-nums">NIP: 19950101</span>
+        <!-- Detail Data Karyawan Lengkap -->
+        <article class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-border">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 id="info-nama" class="font-title text-title-md text-text-primary">PAHRIADY</h3>
+              <p id="info-nip" class="font-body text-body-sm text-text-secondary tabular-nums">NIP: 19950101</p>
+            </div>
+            <span class="font-label text-label-sm text-brand-indigo capitalize" id="info-role">karyawan</span>
           </div>
 
-          <dl class="grid grid-cols-2 gap-gutter-md pt-gutter-xs border-t border-border">
-            <div class="flex flex-col gap-gutter-xs">
-              <dt class="font-body text-body-sm text-text-secondary">Nama Lengkap</dt>
-              <dd id="info-nama" class="font-title text-title-sm text-text-primary">PAHRIADY</dd>
-            </div>
+          <dl class="grid grid-cols-2 gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
               <dt class="font-body text-body-sm text-text-secondary">Jabatan</dt>
               <dd id="info-jabatan" class="font-title text-title-sm text-text-primary">Staff Operasional</dd>
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <dt class="font-body text-body-sm text-text-secondary">Divisi</dt>
-              <dd id="info-divisi" class="font-title text-title-sm text-text-primary">Umum &amp; Logistik</dd>
+              <dt class="font-body text-body-sm text-text-secondary">Departemen</dt>
+              <dd id="info-divisi" class="font-title text-title-sm text-text-primary">Operasional &amp; Umum</dd>
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <dt class="font-body text-body-sm text-text-secondary">Role</dt>
-              <dd id="info-role" class="font-title text-title-sm text-text-primary capitalize">karyawan</dd>
+              <dt class="font-body text-body-sm text-text-secondary">Status Kerja</dt>
+              <dd id="info-status-kerja" class="font-title text-title-sm text-text-primary">Karyawan Tetap</dd>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <dt class="font-body text-body-sm text-text-secondary">Tanggal Bergabung</dt>
+              <dd id="info-tgl-gabung" class="font-title text-title-sm text-text-primary tabular-nums">14 Jan 2024</dd>
+            </div>
+            <div class="flex flex-col gap-gutter-xs col-span-2">
+              <dt class="font-body text-body-sm text-text-secondary">Lokasi Kerja</dt>
+              <dd id="info-lokasi" class="font-title text-title-sm text-text-primary">Kantor Pusat — Palangka Raya</dd>
+            </div>
+            <div class="flex flex-col gap-gutter-xs col-span-2">
+              <dt class="font-body text-body-sm text-text-secondary">Atasan Langsung</dt>
+              <dd id="info-atasan" class="font-title text-title-sm text-text-primary">Budi Santoso (Manajer GA)</dd>
             </div>
           </dl>
         </article>
@@ -310,7 +316,6 @@
         document.getElementById('menu-user-name').textContent = u.nama || u.username;
         document.getElementById('menu-user-email').textContent = u.email || '';
         document.getElementById('profile-display-name').textContent = u.username || u.nama;
-        document.getElementById('info-phone').textContent = u.no_hp || '-';
         document.getElementById('info-username').textContent = '@' + (u.username || 'user');
         document.getElementById('info-email').textContent = u.email || '-';
         document.getElementById('info-status').textContent = u.status || 'AKTIF';
