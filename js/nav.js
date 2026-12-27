@@ -5,6 +5,12 @@
  */
 (function () {
   var currentFile = window.location.pathname.split('/').pop() || 'dashboard.html';
+  var isAdminUser = false;
+  try {
+    var rawSess = localStorage.getItem('portal_internal_session');
+    var parsedSess = rawSess ? JSON.parse(rawSess) : null;
+    isAdminUser = !!(parsedSess && parsedSess.user && String(parsedSess.user.role || '').toLowerCase() === 'admin');
+  } catch (_) {}
 
   var navGroups = [
     {
@@ -29,6 +35,18 @@
       ]
     }
   ];
+
+  if (isAdminUser) {
+    navGroups.push({
+      label: 'Mode Admin (Khusus Admin)',
+      items: [
+        { file: 'portal-admin-dashboard-monitoring.html', title: 'Dashboard Admin', icon: 'admin_panel_settings' },
+        { file: 'portal-admin-approval-otomasi-dinas.html', title: 'Approval Dinas', icon: 'fact_check' },
+        { file: 'portal-admin-kelola-master-data.html', title: 'Manajemen User & Armada', icon: 'manage_accounts' },
+        { file: 'portal-admin-konfigurasi-laporan.html', title: 'Laporan, Log & Drive', icon: 'analytics' }
+      ]
+    });
+  }
 
   function createDrawer() {
     if (document.getElementById('portal-nav-drawer')) return;
@@ -111,6 +129,25 @@
         try { localStorage.removeItem('portal_internal_session'); } catch (_) {}
       });
     });
+
+    // Jika user adalah Admin yang sedang berada di halaman User, tampilkan pintasan "Mode Admin" di dropdown akun
+    if (isAdminUser && currentFile.indexOf('portal-admin-') !== 0) {
+      var accMenu = document.getElementById('account-menu');
+      var accLogout = accMenu ? accMenu.querySelector('a[href="login.html"]') : null;
+      if (accMenu && accLogout && !accMenu.querySelector('a[href="portal-admin-dashboard-monitoring.html"]')) {
+        var modeAdminLink = document.createElement('a');
+        modeAdminLink.href = 'portal-admin-dashboard-monitoring.html';
+        modeAdminLink.setAttribute('role', 'menuitem');
+        modeAdminLink.className = 'px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-brand-indigo font-semibold hover:bg-primary-soft/50 transition-colors';
+        modeAdminLink.innerHTML =
+          '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>' +
+          '<span class="font-label text-label-lg">Kembali ke Mode Admin</span>';
+        var div = document.createElement('div');
+        div.className = 'border-t border-border';
+        accMenu.insertBefore(modeAdminLink, accLogout);
+        accMenu.insertBefore(div, accLogout);
+      }
+    }
   }
 
   if (document.readyState === 'loading') {
