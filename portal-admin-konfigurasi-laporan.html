@@ -39,6 +39,12 @@
             </div>
           </div>
           <div class="border-t border-border"></div>
+                    <a href="pengaturan.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">person</span>
+            <span class="font-label text-label-lg">Akun Saya</span>
+          </a>
+
+          <div class="border-t border-border"></div>
           <a href="dashboard.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">swap_horiz</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">Mode Karyawan</span>
@@ -102,7 +108,7 @@
             <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Rekap Bulanan 4 Modul</h3>
             <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">ATK, Pinjam Barang, Armada, Dinas</p>
           </div>
-          <button type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-control bg-primary-soft text-brand-indigo font-label text-label-sm hover:bg-primary-tint transition-colors duration-state-change ease-state-change">
+          <button id="btn-export-rekap" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-control bg-primary-soft text-brand-indigo font-label text-label-sm hover:bg-primary-tint transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
             <span data-design-text-token="label-sm">Unduh Rekap</span>
           </button>
@@ -174,6 +180,21 @@
             </div>
             <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka Drive</span>
           </a>
+        </div>
+      </section>
+
+      <!-- Section 3: Log Keamanan -->
+      <section aria-label="Log Keamanan" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Log Keamanan</h2>
+          <button id="btn-refresh-logs" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-control bg-surface border border-border text-brand-indigo font-label text-label-sm hover:bg-background">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+            <span>Muat Ulang</span>
+          </button>
+        </div>
+
+        <div id="security-logs-list" class="flex flex-col gap-gutter-sm">
+          <p class="font-body text-body-sm text-text-secondary text-center py-gutter-md">Memuat log keamanan...</p>
         </div>
       </section>
 
@@ -282,6 +303,67 @@
         if (brgLink && d.barang_folder_url) brgLink.href = d.barang_folder_url;
         if (brgMeta) brgMeta.textContent = 'PINJAM_BARANG • ' + (d.barang_count || 0) + ' foto';
       }).catch(function () {});
+
+      // Ekspor Rekap Bulanan CSV
+      var exportBtn = document.getElementById('btn-export-rekap');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', async function () {
+          exportBtn.disabled = true;
+          try {
+            var res = await window.PortalAPI.apiGet('export_rekap');
+            var rows = res.data || [];
+            var csv = ['Modul,ID,Tanggal,Pemohon,Detail,Status'];
+            rows.forEach(function (r) {
+              var line = [r.modul, r.id, r.tanggal, r.pemohon, r.detail, r.status].map(function (v) {
+                return '"' + String(v || '').replace(/"/g, '""') + '"';
+              }).join(',');
+              csv.push(line);
+            });
+            var blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Rekap_Portal_Internal_' + new Date().toISOString().slice(0, 10) + '.csv';
+            a.click();
+          } catch (err) {
+            alert(err.message || 'Gagal mengunduh rekap.');
+          } finally {
+            exportBtn.disabled = false;
+          }
+        });
+      }
+
+      // Log Keamanan
+      var logsEl = document.getElementById('security-logs-list');
+      var refreshLogsBtn = document.getElementById('btn-refresh-logs');
+      async function loadSecurityLogs() {
+        if (!logsEl) return;
+        try {
+          var res = await window.PortalAPI.apiGet('security_logs');
+          var logs = res.data || [];
+          if (!logs.length) {
+            logsEl.innerHTML = '<p class="font-body text-body-sm text-text-secondary text-center py-gutter-md">Belum ada aktivitas keamanan tercatat.</p>';
+            return;
+          }
+          logsEl.innerHTML = logs.slice(0, 20).map(function (l) {
+            var st = String(l.status || '').toUpperCase();
+            var ok = st === 'BERHASIL';
+            var cls = ok ? 'bg-success-bg text-success-text' : 'bg-error-bg text-error';
+            return (
+              '<article class="bg-surface border border-border rounded-card p-gutter-md flex items-start justify-between gap-gutter-sm">' +
+                '<div class="min-w-0">' +
+                  '<p class="font-title text-title-sm text-text-primary truncate">' + (l.aktivitas || 'AKTIVITAS') + ' — @' + (l.username || '-') + '</p>' +
+                  '<p class="font-body text-body-sm text-text-secondary truncate">' + (l.detail || '') + ' • ' + (l.waktu || '') + '</p>' +
+                '</div>' +
+                '<span class="shrink-0 inline-flex items-center px-gutter-sm py-0.5 rounded-pill ' + cls + ' font-badge text-badge-xs uppercase">' + st + '</span>' +
+              '</article>'
+            );
+          }).join('');
+        } catch (err) {
+          logsEl.innerHTML = '<p class="font-body text-body-sm text-error text-center py-gutter-md">' + (err.message || 'Gagal memuat log') + '</p>';
+        }
+      }
+      loadSecurityLogs();
+      if (refreshLogsBtn) refreshLogsBtn.addEventListener('click', loadSecurityLogs);
 
       if (form) {
         form.addEventListener('submit', async function (e) {

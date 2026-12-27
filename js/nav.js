@@ -33,8 +33,9 @@
       items: [
         { file: 'portal-admin-dashboard-monitoring.html', title: 'Admin — Monitoring', icon: 'monitoring' },
         { file: 'portal-admin-approval-otomasi-dinas.html', title: 'Admin — Approval Dinas', icon: 'fact_check' },
-        { file: 'portal-admin-kelola-master-data.html', title: 'Admin — Master Data', icon: 'database' },
-        { file: 'portal-admin-konfigurasi-laporan.html', title: 'Admin — Konfigurasi', icon: 'tune' }
+        { file: 'portal-admin-kelola-master-data.html', title: 'Admin — Manajemen User & Armada', icon: 'manage_accounts' },
+        { file: 'portal-admin-konfigurasi-laporan.html', title: 'Admin — Laporan, Sistem & Log', icon: 'analytics' },
+        { file: 'pengaturan.html', title: 'Akun Saya', icon: 'person' }
       ]
     }
   ];
