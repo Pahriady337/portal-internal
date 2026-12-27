@@ -148,6 +148,19 @@
             </div>
             <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka Drive</span>
           </a>
+
+          <a id="archive-damage-link" href="https://drive.google.com/drive/folders/1v-wG2F4YbtU9AmsIe06oIOFz4xCr18Wz" target="_blank" rel="noopener" class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] hover:border-brand-indigo/40 transition-colors flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-control bg-error-bg text-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">report_problem</span>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Folder Foto Kerusakan</h3>
+                <p id="archive-damage-meta" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">MOBIL_DETAIL_KERUSAKAN • Memuat...</p>
+              </div>
+            </div>
+            <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka Drive</span>
+          </a>
         </div>
       </section>
 
@@ -241,12 +254,16 @@
         var pdfMeta = document.getElementById('archive-pdf-meta');
         var drvLink = document.getElementById('archive-drive-link');
         var drvMeta = document.getElementById('archive-drive-meta');
+        var dmgLink = document.getElementById('archive-damage-link');
+        var dmgMeta = document.getElementById('archive-damage-meta');
         if (docLink && d.doc_folder_url) docLink.href = d.doc_folder_url;
         if (docMeta) docMeta.textContent = 'FORMAT_DOC • ' + (d.doc_count || 0) + ' file';
         if (pdfLink && d.pdf_folder_url) pdfLink.href = d.pdf_folder_url;
         if (pdfMeta) pdfMeta.textContent = 'FORMAT_PDF • ' + (d.pdf_count || 0) + ' dokumen PDF';
         if (drvLink && d.photo_folder_url) drvLink.href = d.photo_folder_url;
         if (drvMeta) drvMeta.textContent = 'MOBIL_4_SISI • ' + (d.photo_count || 0) + ' foto';
+        if (dmgLink && d.damage_folder_url) dmgLink.href = d.damage_folder_url;
+        if (dmgMeta) dmgMeta.textContent = 'MOBIL_DETAIL_KERUSAKAN • ' + (d.damage_count || 0) + ' foto';
       }).catch(function () {});
 
       if (form) {
