@@ -136,14 +136,14 @@
             <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka</span>
           </a>
 
-          <a id="archive-drive-link" href="#" target="_blank" rel="noopener" class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] hover:border-brand-indigo/40 transition-colors flex items-center justify-between gap-gutter-md">
+          <a id="archive-drive-link" href="https://drive.google.com/drive/folders/12oIJMrjsQrgnwtt20vzOTYDQHpA2YQGC" target="_blank" rel="noopener" class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] hover:border-brand-indigo/40 transition-colors flex items-center justify-between gap-gutter-md">
             <div class="flex items-center gap-gutter-md min-w-0">
               <span class="w-10 h-10 rounded-control bg-warning-bg text-warning-text flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
               </span>
               <div class="min-w-0">
-                <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Folder Foto Google Drive</h3>
-                <p id="archive-drive-meta" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">4 Sisi Mobil, Barang &amp; Foto User • Memuat...</p>
+                <h3 class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">Folder Foto Mobil (4 Sisi)</h3>
+                <p id="archive-drive-meta" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">MOBIL_4_SISI • Memuat...</p>
               </div>
             </div>
             <span class="shrink-0 font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">Buka Drive</span>
@@ -246,7 +246,7 @@
         if (pdfLink && d.pdf_folder_url) pdfLink.href = d.pdf_folder_url;
         if (pdfMeta) pdfMeta.textContent = 'FORMAT_PDF • ' + (d.pdf_count || 0) + ' dokumen PDF';
         if (drvLink && d.photo_folder_url) drvLink.href = d.photo_folder_url;
-        if (drvMeta) drvMeta.textContent = '4 Sisi Mobil, Barang & User • ' + (d.photo_count || 0) + ' foto';
+        if (drvMeta) drvMeta.textContent = 'MOBIL_4_SISI • ' + (d.photo_count || 0) + ' foto';
       }).catch(function () {});
 
       if (form) {
