@@ -375,5 +375,76 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      if (!window.PortalAPI) return;
+      var container = document.querySelector('main section:first-of-type .flex.flex-col.gap-gutter-md');
+      if (!container) return;
+
+      window.PortalAPI.apiGet('dinas_list').then(function (res) {
+        var rows = res.data || [];
+        if (!rows.length) return;
+        var session = window.PortalAPI.getSession();
+        var adminName = (session && session.user && session.user.nama) || 'Admin';
+
+        container.innerHTML = rows.map(function (d) {
+          var st = String(d.status || '').toUpperCase();
+          var isPending = st === 'MENUNGGU APPROVAL';
+          var badgeCls = st === 'DISETUJUI' || st === 'SELESAI'
+            ? 'bg-success-bg text-success-text'
+            : (st === 'DITOLAK' ? 'bg-error-bg text-error' : 'bg-warning-bg text-warning-text');
+          return (
+            '<article class="spd-card bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">' +
+              '<div class="flex items-start justify-between gap-gutter-sm">' +
+                '<div class="min-w-0">' +
+                  '<h3 class="font-title text-title-sm text-text-primary">' + (d.nama_user || 'Karyawan') + ' — ' + (d.tujuan || '') + '</h3>' +
+                  '<p class="font-body text-body-sm text-text-secondary tabular-nums">' + (d.no_surat || d.id) + ' • ' + (d.tgl_berangkat || '') + ' s/d ' + (d.tgl_pulang || '') + '</p>' +
+                '</div>' +
+                '<span class="spd-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill ' + badgeCls + ' font-badge text-badge-xs uppercase">' + st + '</span>' +
+              '</div>' +
+              (d.keperluan ? '<p class="font-body text-body-sm text-text-secondary">' + d.keperluan + '</p>' : '') +
+              (isPending
+                ? '<div class="spd-actions grid grid-cols-2 gap-gutter-sm">' +
+                    '<button type="button" data-dinas-id="' + d.id + '" data-decision="DISETUJUI" class="py-gutter-sm px-gutter-md rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-sm">Setujui</button>' +
+                    '<button type="button" data-dinas-id="' + d.id + '" data-decision="DITOLAK" class="py-gutter-sm px-gutter-md rounded-control bg-error-bg text-error font-label text-label-sm">Tolak</button>' +
+                  '</div>'
+                : '') +
+            '</article>'
+          );
+        }).join('');
+
+        container.addEventListener('click', async function (e) {
+          var btn = e.target.closest('button[data-dinas-id]');
+          if (!btn) return;
+          var id = btn.getAttribute('data-dinas-id');
+          var decision = btn.getAttribute('data-decision');
+          btn.disabled = true;
+          try {
+            var upd = await window.PortalAPI.apiPost('dinas_approve', {
+              id: id,
+              decision: decision,
+              approved_by: adminName
+            });
+            var card = btn.closest('.spd-card');
+            var badge = card.querySelector('.spd-badge');
+            var actions = card.querySelector('.spd-actions');
+            if (badge) {
+              badge.textContent = decision;
+              badge.className = 'spd-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill font-badge text-badge-xs uppercase ' +
+                (decision === 'DISETUJUI' ? 'bg-success-bg text-success-text' : 'bg-error-bg text-error');
+            }
+            if (actions) actions.classList.add('hidden');
+            if (upd.data && upd.data.wa_template) {
+              console.log('WA Template:', upd.data.wa_template);
+            }
+          } catch (err) {
+            alert(err.message || 'Gagal memperbarui status dinas');
+            btn.disabled = false;
+          }
+        });
+      }).catch(function () {});
+    })();
+  </script>
   <script src="js/nav.js"></script>
 </body></html>

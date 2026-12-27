@@ -307,5 +307,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      if (!window.PortalAPI) return;
+      var waInput = document.getElementById('hrd-wa-number');
+      var gwInput = document.getElementById('wa-gateway-url');
+      var tokInput = document.getElementById('wa-token');
+      var form = document.getElementById('wa-config-form');
+      var banner = document.getElementById('config-saved-banner');
+
+      window.PortalAPI.apiGet('config_get').then(function (res) {
+        var map = (res.data && res.data.map) || {};
+        if (waInput && map.wa_hrd_number) waInput.value = map.wa_hrd_number;
+        if (gwInput && map.wa_gateway_url) gwInput.value = map.wa_gateway_url;
+        if (tokInput && map.wa_token) tokInput.value = map.wa_token;
+      }).catch(function () {});
+
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          try {
+            await window.PortalAPI.apiPost('config_update', {
+              items: [
+                { key: 'wa_hrd_number', value: waInput ? waInput.value.trim() : '', deskripsi: 'Nomor WhatsApp HRD' },
+                { key: 'wa_gateway_url', value: gwInput ? gwInput.value.trim() : '', deskripsi: 'URL Gateway WA' },
+                { key: 'wa_token', value: tokInput ? tokInput.value.trim() : '', deskripsi: 'Token Gateway WA' }
+              ]
+            });
+            if (banner) banner.removeAttribute('hidden');
+          } catch (err) {
+            alert(err.message || 'Gagal menyimpan konfigurasi');
+          }
+        });
+      }
+    })();
+  </script>
   <script src="js/nav.js"></script>
 </body></html>
