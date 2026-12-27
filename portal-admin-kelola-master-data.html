@@ -60,87 +60,14 @@
         <span class="font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">CRUD Operasional</span>
       </div>
 
-      <!-- 4-Category Master Switcher -->
-      <div role="tablist" aria-label="Kategori Master Data" class="bg-surface border border-border rounded-pill p-gutter-xs grid grid-cols-4 gap-gutter-xs shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)]">
-        <button type="button" role="tab" aria-selected="true" data-master-tab="atk" class="master-tab py-gutter-sm px-gutter-xs rounded-pill bg-background text-brand-indigo font-label text-label-sm text-center">ATK</button>
-        <button type="button" role="tab" aria-selected="false" data-master-tab="aset" class="master-tab py-gutter-sm px-gutter-xs rounded-pill text-text-secondary font-label text-label-sm text-center">Aset</button>
-        <button type="button" role="tab" aria-selected="false" data-master-tab="armada" class="master-tab py-gutter-sm px-gutter-xs rounded-pill text-text-secondary font-label text-label-sm text-center">Armada</button>
+      <!-- 2-Category Master Switcher (Armada & User) -->
+      <div role="tablist" aria-label="Kategori Master Data" class="bg-surface border border-border rounded-pill p-gutter-xs grid grid-cols-2 gap-gutter-xs shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)]">
+        <button type="button" role="tab" aria-selected="true" data-master-tab="armada" class="master-tab py-gutter-sm px-gutter-xs rounded-pill bg-background text-brand-indigo font-label text-label-sm text-center">Armada</button>
         <button type="button" role="tab" aria-selected="false" data-master-tab="users" class="master-tab py-gutter-sm px-gutter-xs rounded-pill text-text-secondary font-label text-label-sm text-center">User</button>
       </div>
 
-      <!-- TAB 1: Master ATK (Serah Terima) -->
-      <section id="panel-atk" class="master-panel flex flex-col gap-gutter-md" aria-label="Master ATK Serah Terima">
-        <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-lg rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)]">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
-          <span data-design-text-token="label-lg">Tambah Jenis ATK Baru</span>
-        </button>
-
-        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
-          <div class="min-w-0">
-            <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Kertas A4 80gr</h3>
-            <p class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">Satuan: Rim • Serah Terima: 12x</p>
-          </div>
-          <div class="flex items-center gap-gutter-xs shrink-0">
-            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">AKTIF</span>
-            <button type="button" aria-label="Edit Kertas A4" class="w-8 h-8 rounded-control bg-background border border-border text-text-secondary flex items-center justify-center">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
-          <div class="min-w-0">
-            <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Pulpen Hitam Standard</h3>
-            <p class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">Satuan: Pcs • Serah Terima: 8x</p>
-          </div>
-          <div class="flex items-center gap-gutter-xs shrink-0">
-            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">AKTIF</span>
-            <button type="button" aria-label="Edit Pulpen Hitam" class="w-8 h-8 rounded-control bg-background border border-border text-text-secondary flex items-center justify-center">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
-          <div class="min-w-0">
-            <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Tinta Printer Epson 003</h3>
-            <p class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">Satuan: Botol • Serah Terima: 5x</p>
-          </div>
-          <div class="flex items-center gap-gutter-xs shrink-0">
-            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">AKTIF</span>
-            <button type="button" aria-label="Edit Tinta Printer" class="w-8 h-8 rounded-control bg-background border border-border text-text-secondary flex items-center justify-center">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
-            </button>
-          </div>
-        </article>
-      </section>
-
-      <!-- TAB 2: Master Aset Kantor -->
-      <section id="panel-aset" class="master-panel hidden flex flex-col gap-gutter-md" aria-label="Master Barang dan Aset Kantor">
-        <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-lg rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)]">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
-          <span data-design-text-token="label-lg">Tambah Aset Kantor</span>
-        </button>
-
-        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
-          <div class="min-w-0">
-            <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Proyektor Epson EB-X500</h3>
-            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Kode: AST-004 • Aktif Dipinjam</p>
-          </div>
-          <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">AKTIF</span>
-        </article>
-
-        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
-          <div class="min-w-0">
-            <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Kamera Mirrorless Sony A6400</h3>
-            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Kode: AST-011 • Tersedia</p>
-          </div>
-          <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">AKTIF</span>
-        </article>
-      </section>
-
-      <!-- TAB 3: Master Mobil Kantor -->
-      <section id="panel-armada" class="master-panel hidden flex flex-col gap-gutter-md" aria-label="Master Mobil Kantor">
+      <!-- TAB 1: Master Mobil Kantor -->
+      <section id="panel-armada" class="master-panel flex flex-col gap-gutter-md" aria-label="Master Mobil Kantor">
         <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-lg rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)]">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
           <span data-design-text-token="label-lg">Tambah Unit Armada</span>
