@@ -1,7 +1,9 @@
-<!DOCTYPE html><html lang="id"><head>
+<!DOCTYPE html>
+<html lang="id">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pengaturan — PORTAL INTERNAL</title>
+  <title>Akun &amp; Pengaturan — PORTAL INTERNAL</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
@@ -12,41 +14,37 @@
 <body class="bg-background text-text-primary font-body antialiased">
   <div class="min-h-screen flex flex-col max-w-md mx-auto bg-background relative">
 
-    <!-- Top App Bar (Shared Shell) -->
+    <!-- Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface border-b border-border px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
       <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-10 h-10 rounded-control bg-surface text-text-primary hover:bg-background active:scale-[0.96] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
         <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
       </button>
 
-      <h1 class="font-title text-title-md text-text-primary uppercase tracking-wide text-center" data-design-text-token="title-md">PORTAL INTERNAL</h1>
+      <h1 class="font-title text-title-md text-text-primary uppercase tracking-wide text-center" data-design-text-token="title-md">AKUN SAYA</h1>
 
       <div class="relative">
-        <button id="account-menu-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-label="Menu akun PAHRIADY" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-control bg-primary-soft text-brand-indigo hover:bg-primary-tint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
-          <span class="w-7 h-7 rounded-sm bg-brand-indigo text-on-brand inline-flex items-center justify-center font-title text-title-sm" data-design-text-token="title-sm">P</span>
+        <button id="account-menu-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-label="Menu akun" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-control bg-primary-soft text-brand-indigo hover:bg-primary-tint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+          <span id="header-avatar-initial" class="w-7 h-7 rounded-sm bg-brand-indigo text-on-brand inline-flex items-center justify-center font-title text-title-sm">P</span>
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard_arrow_down</span>
         </button>
 
         <div id="account-menu" role="menu" aria-label="Menu akun" hidden class="absolute right-0 top-full mt-gutter-sm w-64 bg-surface border border-border rounded-card shadow-[0_10px_25px_-5px_rgba(17,24,39,0.12)] z-50 overflow-hidden">
           <div class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
-            <span class="w-9 h-9 rounded-sm bg-background border border-border text-text-primary inline-flex items-center justify-center font-title text-title-sm shrink-0" data-design-text-token="title-sm">P</span>
+            <span id="menu-avatar-initial" class="w-9 h-9 rounded-sm bg-background border border-border text-text-primary inline-flex items-center justify-center font-title text-title-sm shrink-0">P</span>
             <div class="min-w-0 flex flex-col">
-              <span class="font-title text-title-sm text-text-primary truncate" data-design-text-token="title-sm">PAHRIADY</span>
-              <span class="font-body text-body-sm text-text-secondary truncate" data-design-text-token="body-sm">pahriady@perusahaan.co.id</span>
+              <span id="menu-user-name" class="font-title text-title-sm text-text-primary truncate">PAHRIADY</span>
+              <span id="menu-user-email" class="font-body text-body-sm text-text-secondary truncate">pahriady@perusahaan.co.id</span>
             </div>
           </div>
-
           <div class="border-t border-border"></div>
-
-          <a href="#pengaturan" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:bg-background">
+          <a href="#pengaturan" id="menu-goto-settings" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors">
             <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">settings</span>
-            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pengaturan</span>
+            <span class="font-label text-label-lg">Pengaturan</span>
           </a>
-
           <div class="border-t border-border"></div>
-
-          <a href="login.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-warning-bg/50 hover:text-warning-text transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:bg-warning-bg/50">
+          <a href="login.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-warning-bg/50 hover:text-warning-text transition-colors">
             <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">logout</span>
-            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log Out</span>
+            <span class="font-label text-label-lg">Log Out</span>
           </a>
         </div>
       </div>
@@ -55,195 +53,389 @@
     <!-- Main Content -->
     <main class="flex-1 px-page-margin py-gutter-xl pb-24 flex flex-col gap-section">
 
-      <!-- Bagian 1: Data Karyawan -->
-      <section aria-label="Data Karyawan" class="flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <h2 class="font-headline text-headline-lg text-text-primary" data-design-text-token="headline-lg">Data Karyawan</h2>
-          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase">
-            <span data-design-text-token="badge-xs">AKTIF</span>
-          </span>
+      <!-- Profil Header ala Telegram -->
+      <section aria-label="Profil Pengguna" class="flex flex-col items-center text-center gap-gutter-md">
+        <div class="relative">
+          <div id="profile-avatar-box" class="w-24 h-24 rounded-full bg-gradient-to-br from-brand-purple to-brand-indigo text-on-brand flex items-center justify-center font-headline text-[32px] shadow-[0_8px_24px_-4px_rgba(79,70,229,0.3)] overflow-hidden border-4 border-surface">
+            <span id="profile-avatar-initial">P</span>
+            <img id="profile-avatar-img" alt="Foto Profil" hidden class="w-full h-full object-cover">
+          </div>
+          <input id="avatar-file-input" type="file" accept="image/*" class="sr-only">
         </div>
 
-        <article class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-lg">
-          <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-border">
-            <div class="w-12 h-12 rounded-control bg-gradient-to-br from-brand-purple to-brand-indigo text-on-brand flex items-center justify-center font-headline text-headline-md shrink-0" data-design-text-token="headline-md">P</div>
-            <div class="flex flex-col gap-gutter-xs">
-              <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">PAHRIADY</h3>
-              <p class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">NIP: EMP-2026014</p>
+        <div class="flex flex-col items-center gap-0.5">
+          <h2 id="profile-display-name" class="font-headline text-headline-lg text-text-primary">pahriady</h2>
+          <p class="inline-flex items-center gap-1.5 font-body text-body-sm text-success-text">
+            <span class="w-2 h-2 rounded-full bg-success-dot inline-block"></span>
+            <span>online</span>
+          </p>
+        </div>
+
+        <!-- 3 Tombol Aksi: Pasang Foto | Ubah Info | Pengaturan -->
+        <div class="w-full grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="btn-pasang-foto" class="bg-surface border border-border rounded-card py-gutter-md px-gutter-sm flex flex-col items-center justify-center gap-1.5 hover:border-brand-indigo/40 hover:bg-primary-soft/40 active:scale-[0.98] transition">
+            <span class="material-symbols-outlined text-[22px] text-brand-indigo" aria-hidden="true">add_a_photo</span>
+            <span class="font-label text-label-sm text-text-primary">Pasang Foto</span>
+          </button>
+
+          <button type="button" id="btn-ubah-info" class="bg-surface border border-border rounded-card py-gutter-md px-gutter-sm flex flex-col items-center justify-center gap-1.5 hover:border-brand-indigo/40 hover:bg-primary-soft/40 active:scale-[0.98] transition">
+            <span class="material-symbols-outlined text-[22px] text-brand-indigo" aria-hidden="true">edit</span>
+            <span class="font-label text-label-sm text-text-primary">Ubah Info</span>
+          </button>
+
+          <button type="button" id="btn-pengaturan" class="bg-surface border border-border rounded-card py-gutter-md px-gutter-sm flex flex-col items-center justify-center gap-1.5 hover:border-brand-indigo/40 hover:bg-primary-soft/40 active:scale-[0.98] transition">
+            <span class="material-symbols-outlined text-[22px] text-brand-indigo" aria-hidden="true">settings</span>
+            <span class="font-label text-label-sm text-text-primary">Pengaturan</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Kartu Kontak & Data Karyawan (di bawah Username) -->
+      <section aria-label="Data Karyawan" class="flex flex-col gap-gutter-md">
+        <div class="bg-surface border border-border rounded-card divide-y divide-border shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p id="info-phone" class="font-title text-title-sm text-text-primary tabular-nums">+62 812-3456-7890</p>
+              <p class="font-body text-body-sm text-text-secondary">Ponsel / WhatsApp</p>
             </div>
+            <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" id="info-status">AKTIF</span>
           </div>
 
-          <dl class="grid grid-cols-2 gap-gutter-md">
+          <div class="px-gutter-lg py-gutter-md">
+            <p id="info-username" class="font-title text-title-sm text-text-primary">@pahriady</p>
+            <p class="font-body text-body-sm text-text-secondary">Username</p>
+          </div>
+
+          <div class="px-gutter-lg py-gutter-md">
+            <p id="info-email" class="font-title text-title-sm text-text-primary">pahriady@perusahaan.co.id</p>
+            <p class="font-body text-body-sm text-text-secondary">Email Kantor</p>
+          </div>
+        </div>
+
+        <!-- Detail Data Karyawan -->
+        <article class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-text-primary">Data Karyawan</h3>
+            <span id="info-nip" class="font-label text-label-sm text-brand-indigo tabular-nums">NIP: 19950101</span>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-gutter-md pt-gutter-xs border-t border-border">
             <div class="flex flex-col gap-gutter-xs">
-              <dt class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Jabatan</dt>
-              <dd class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Staff Operasional</dd>
+              <dt class="font-body text-body-sm text-text-secondary">Nama Lengkap</dt>
+              <dd id="info-nama" class="font-title text-title-sm text-text-primary">PAHRIADY</dd>
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <dt class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Departemen</dt>
-              <dd class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Operasional &amp; Umum</dd>
+              <dt class="font-body text-body-sm text-text-secondary">Jabatan</dt>
+              <dd id="info-jabatan" class="font-title text-title-sm text-text-primary">Staff Operasional</dd>
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <dt class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Status Kerja</dt>
-              <dd class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Karyawan Tetap</dd>
+              <dt class="font-body text-body-sm text-text-secondary">Divisi</dt>
+              <dd id="info-divisi" class="font-title text-title-sm text-text-primary">Umum &amp; Logistik</dd>
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <dt class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Tanggal Bergabung</dt>
-              <dd class="font-title text-title-sm text-text-primary tabular-nums" data-design-text-token="title-sm">14 Jan 2024</dd>
-            </div>
-            <div class="flex flex-col gap-gutter-xs col-span-2">
-              <dt class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Lokasi Kerja</dt>
-              <dd class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Kantor Pusat — Palangka Raya</dd>
-            </div>
-            <div class="flex flex-col gap-gutter-xs col-span-2">
-              <dt class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Atasan Langsung</dt>
-              <dd class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Budi Santoso (Manajer GA)</dd>
+              <dt class="font-body text-body-sm text-text-secondary">Role</dt>
+              <dd id="info-role" class="font-title text-title-sm text-text-primary capitalize">karyawan</dd>
             </div>
           </dl>
         </article>
       </section>
 
-      <!-- Bagian 2: Pengaturan -->
-      <section aria-label="Pengaturan" class="flex flex-col gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs">
-          <h2 class="font-headline text-headline-lg text-text-primary" data-design-text-token="headline-lg">Pengaturan</h2>
-          <p class="font-body text-body-md text-text-secondary text-pretty" data-design-text-token="body-md">Kelola kontak profil, keamanan akun, dan preferensi tampilan aplikasi.</p>
+      <!-- Bagian Pengaturan (ditampilkan saat klik tombol Pengaturan, atau langsung bisa di-scroll) -->
+      <section id="pengaturan" aria-label="Pengaturan" hidden class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-border">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-text-primary">Pengaturan</h2>
+            <p class="font-body text-body-md text-text-secondary text-pretty">Kelola kontak profil, keamanan akun, dan preferensi tampilan aplikasi.</p>
+          </div>
+          <button type="button" id="btn-close-pengaturan" aria-label="Tutup Pengaturan" class="w-8 h-8 rounded-sm text-text-secondary hover:bg-surface inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
         </div>
 
         <!-- Tab Pills -->
         <div role="tablist" aria-label="Kategori Pengaturan" class="bg-surface border border-border rounded-pill p-gutter-xs grid grid-cols-3 gap-gutter-xs shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)]">
-          <button type="button" role="tab" aria-selected="true" aria-controls="panel-profil" id="tab-profil" data-tab="profil" class="py-gutter-sm px-gutter-md rounded-pill bg-background text-brand-indigo font-label text-label-lg text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
-            <span data-design-text-token="label-lg">Profil</span>
-          </button>
-
-          <button type="button" role="tab" aria-selected="false" aria-controls="panel-password" id="tab-password" data-tab="password" class="py-gutter-sm px-gutter-md rounded-pill text-text-secondary hover:text-text-primary font-label text-label-lg text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
-            <span data-design-text-token="label-lg">Password</span>
-          </button>
-
-          <button type="button" role="tab" aria-selected="false" aria-controls="panel-tampilan" id="tab-tampilan" data-tab="tampilan" class="py-gutter-sm px-gutter-md rounded-pill text-text-secondary hover:text-text-primary font-label text-label-lg text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
-            <span data-design-text-token="label-lg">Tampilan</span>
-          </button>
+          <button type="button" role="tab" aria-selected="true" aria-controls="panel-profil" id="tab-profil" data-tab="profil" class="py-gutter-sm px-gutter-md rounded-pill bg-background text-brand-indigo font-label text-label-lg text-center transition-colors">Profil</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="panel-password" id="tab-password" data-tab="password" class="py-gutter-sm px-gutter-md rounded-pill text-text-secondary hover:text-text-primary font-label text-label-lg text-center transition-colors">Password</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="panel-tampilan" id="tab-tampilan" data-tab="tampilan" class="py-gutter-sm px-gutter-md rounded-pill text-text-secondary hover:text-text-primary font-label text-label-lg text-center transition-colors">Tampilan</button>
         </div>
+
+        <div id="settings-alert" hidden class="px-gutter-md py-gutter-sm rounded-control text-body-sm font-body border"></div>
 
         <!-- Tab Panel: Profil -->
-        <div id="panel-profil" role="tabpanel" aria-labelledby="tab-profil" class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-lg">
-
-        <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="nama-lengkap" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Nama Lengkap</label>
-            <input id="nama-lengkap" type="text" value="PAHRIADY" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="email-kantor" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Email <br></label>
-            <input id="email-kantor" type="email" value="pahriady@perusahaan.co.id" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="no-whatsapp" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Nomor WhatsApp</label>
-            <input id="no-whatsapp" type="tel" value="0812-3456-7890" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md tabular-nums focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
-          </div>
-
-          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center py-gutter-md px-gutter-xl rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-sm hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
-            <span data-design-text-token="label-lg">Simpan</span>
-          </button>
-        </form>
-      </div>
-
-      <!-- Tab Panel: Password -->
-      <section id="panel-password" role="tabpanel" aria-labelledby="tab-password" hidden class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-lg">
-        <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="pw-lama" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Password Saat Ini</label>
-            <input id="pw-lama" type="password" placeholder="Masukkan password saat ini" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="pw-baru" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Password Baru</label>
-            <input id="pw-baru" type="password" placeholder="Minimal 8 karakter" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="pw-konfirmasi" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Konfirmasi Password Baru</label>
-            <input id="pw-konfirmasi" type="password" placeholder="Ulangi password baru" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
-          </div>
-
-          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center py-gutter-md px-gutter-xl rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-sm hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
-            <span data-design-text-token="label-lg">Simpan</span>
-          </button>
-        </form>
-      </section>
-
-      <!-- Tab Panel: Tampilan -->
-      <section id="panel-tampilan" role="tabpanel" aria-labelledby="tab-tampilan" class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-lg" hidden>
-        <div class="flex flex-col gap-gutter-xs">
-          <h3 class="font-title text-title-md text-text-primary" data-design-text-token="title-md">Tema Aplikasi</h3>
-          <p class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Pilih mode tampilan yang paling nyaman untuk Anda.</p>
+        <div id="panel-profil" role="tabpanel" aria-labelledby="tab-profil" class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)]">
+          <form id="form-profil" class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="nama-lengkap" class="font-label text-label-lg text-text-primary">Nama Lengkap</label>
+              <input id="nama-lengkap" type="text" required class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="email-kantor" class="font-label text-label-lg text-text-primary">Email</label>
+              <input id="email-kantor" type="email" required class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="no-whatsapp" class="font-label text-label-lg text-text-primary">Nomor Ponsel / WhatsApp</label>
+              <input id="no-whatsapp" type="tel" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md tabular-nums focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+            </div>
+            <button type="submit" class="w-full py-gutter-md px-gutter-xl rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-sm hover:opacity-95 active:scale-[0.98] transition">Simpan Profil</button>
+          </form>
         </div>
 
-        <div role="radiogroup" aria-label="Pilih Tema" class="bg-background border border-border rounded-control p-gutter-xs grid grid-cols-3 gap-gutter-xs">
-          <button type="button" role="radio" aria-checked="true" data-theme-opt="light" class="theme-opt flex flex-col items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded-sm bg-surface text-brand-indigo border border-border shadow-sm font-label text-label-sm">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
-            <span data-design-text-token="label-sm">Terang</span>
-          </button>
-
-          <button type="button" role="radio" aria-checked="false" data-theme-opt="dark" class="theme-opt flex flex-col items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded-sm text-text-secondary hover:text-text-primary font-label text-label-sm">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
-            <span data-design-text-token="label-sm">Gelap</span>
-          </button>
-
-          <button type="button" role="radio" aria-checked="false" data-theme-opt="system" class="theme-opt flex flex-col items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded-sm text-text-secondary hover:text-text-primary font-label text-label-sm">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">devices</span>
-            <span data-design-text-token="label-sm">Sistem</span>
-          </button>
+        <!-- Tab Panel: Password -->
+        <div id="panel-password" role="tabpanel" aria-labelledby="tab-password" hidden class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)]">
+          <form id="form-password" class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="pw-baru" class="font-label text-label-lg text-text-primary">Password Baru</label>
+              <input id="pw-baru" type="password" minlength="6" required placeholder="Minimal 6 karakter" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="pw-konfirmasi" class="font-label text-label-lg text-text-primary">Konfirmasi Password Baru</label>
+              <input id="pw-konfirmasi" type="password" minlength="6" required placeholder="Ulangi password baru" class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+            </div>
+            <button type="submit" class="w-full py-gutter-md px-gutter-xl rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-sm hover:opacity-95 active:scale-[0.98] transition">Ubah Password</button>
+          </form>
         </div>
 
-        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center py-gutter-md px-gutter-xl rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-sm hover:opacity-95 active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
-          <span data-design-text-token="label-lg">Simpan</span>
-        </button>
-      </section>
+        <!-- Tab Panel: Tampilan -->
+        <div id="panel-tampilan" role="tabpanel" aria-labelledby="tab-tampilan" hidden class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-text-primary">Tema Aplikasi</h3>
+            <p class="font-body text-body-sm text-text-secondary">Pilih mode tampilan yang paling nyaman untuk Anda.</p>
+          </div>
+          <div role="radiogroup" aria-label="Pilih Tema" class="bg-background border border-border rounded-control p-gutter-xs grid grid-cols-3 gap-gutter-xs">
+            <button type="button" role="radio" aria-checked="true" data-theme-opt="light" class="theme-opt flex flex-col items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded-sm bg-surface text-brand-indigo border border-border shadow-sm font-label text-label-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+              <span>Terang</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-theme-opt="dark" class="theme-opt flex flex-col items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded-sm text-text-secondary hover:text-text-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+              <span>Gelap</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-theme-opt="system" class="theme-opt flex flex-col items-center justify-center gap-gutter-xs py-gutter-md px-gutter-sm rounded-sm text-text-secondary hover:text-text-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">devices</span>
+              <span>Sistem</span>
+            </button>
+          </div>
+        </div>
       </section>
 
     </main>
 
-    <!-- Fixed Bottom Navigation Bar (Shared Shell) -->
+    <!-- Modal Ubah Info (Mengedit Data Karyawan) -->
+    <div id="edit-info-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-center justify-center p-page-margin">
+      <div role="dialog" aria-modal="true" aria-labelledby="edit-info-title" class="w-full max-w-sm bg-surface border border-border rounded-card p-section shadow-2xl flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h2 id="edit-info-title" class="font-headline text-headline-md text-text-primary">Ubah Info Karyawan</h2>
+          <button type="button" id="edit-info-close" class="w-8 h-8 rounded-sm text-text-secondary hover:bg-background inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div id="edit-info-alert" hidden class="px-gutter-md py-gutter-sm rounded-control text-body-sm border"></div>
+        <form id="edit-info-form" class="flex flex-col gap-gutter-sm">
+          <div>
+            <label for="ei-nama" class="font-label text-label-sm text-text-primary">Nama Lengkap</label>
+            <input id="ei-nama" type="text" required class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+          </div>
+          <div>
+            <label for="ei-phone" class="font-label text-label-sm text-text-primary">Ponsel / WhatsApp</label>
+            <input id="ei-phone" type="tel" class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+          </div>
+          <div>
+            <label for="ei-email" class="font-label text-label-sm text-text-primary">Email</label>
+            <input id="ei-email" type="email" required class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div>
+              <label for="ei-jabatan" class="font-label text-label-sm text-text-primary">Jabatan</label>
+              <input id="ei-jabatan" type="text" class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+            </div>
+            <div>
+              <label for="ei-divisi" class="font-label text-label-sm text-text-primary">Divisi</label>
+              <input id="ei-divisi" type="text" class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+            </div>
+          </div>
+          <button id="ei-submit" type="submit" class="mt-2 w-full py-gutter-md rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg uppercase">
+            Simpan Perubahan
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Fixed Bottom Navigation Bar -->
     <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-border px-gutter-md py-gutter-sm">
       <div class="grid grid-cols-4 items-center gap-gutter-xs">
-        <a href="dashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-text-secondary hover:text-brand-indigo transition-colors duration-state-change ease-state-change">
+        <a href="dashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-text-secondary hover:text-brand-indigo transition-colors">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
-          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          <span class="font-label text-label-sm">Home</span>
         </a>
-
-        <a href="layanan.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-text-secondary hover:text-brand-indigo transition-colors duration-state-change ease-state-change">
+        <a href="layanan.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-text-secondary hover:text-brand-indigo transition-colors">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
-          <span class="font-label text-label-sm" data-design-text-token="label-sm">Layanan</span>
+          <span class="font-label text-label-sm">Layanan</span>
         </a>
-
-        <a href="riwayat.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-text-secondary hover:text-brand-indigo transition-colors duration-state-change ease-state-change">
+        <a href="riwayat.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-text-secondary hover:text-brand-indigo transition-colors">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
-          <span class="font-label text-label-sm" data-design-text-token="label-sm">Riwayat</span>
+          <span class="font-label text-label-sm">Riwayat</span>
         </a>
-
         <a href="#akun" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-control text-brand-indigo">
           <span class="material-symbols-outlined text-[22px] icon-filled" aria-hidden="true">person</span>
-          <span class="font-label text-label-sm" data-design-text-token="label-sm">Akun</span>
+          <span class="font-label text-label-sm">Akun</span>
         </a>
       </div>
     </nav>
 
   </div>
 
+  <script src="js/api.js"></script>
   <script>
     (function () {
+      var AVATAR_KEY = 'portal_profile_avatar';
+      var session = window.PortalAPI ? window.PortalAPI.getSession() : null;
+      var user = (session && session.user) || {
+        id: 'USR-001',
+        username: 'pahriady',
+        nip: '19950101',
+        nama: 'PAHRIADY',
+        email: 'pahriady@perusahaan.co.id',
+        jabatan: 'Staff Operasional',
+        divisi: 'Umum & Logistik',
+        no_hp: '+62 812-3456-7890',
+        role: 'karyawan',
+        status: 'AKTIF'
+      };
+
+      function applyUserUI(u) {
+        var initial = (u.nama || u.username || 'P').charAt(0).toUpperCase();
+        document.getElementById('header-avatar-initial').textContent = initial;
+        document.getElementById('menu-avatar-initial').textContent = initial;
+        document.getElementById('profile-avatar-initial').textContent = initial;
+        document.getElementById('menu-user-name').textContent = u.nama || u.username;
+        document.getElementById('menu-user-email').textContent = u.email || '';
+        document.getElementById('profile-display-name').textContent = u.username || u.nama;
+        document.getElementById('info-phone').textContent = u.no_hp || '-';
+        document.getElementById('info-username').textContent = '@' + (u.username || 'user');
+        document.getElementById('info-email').textContent = u.email || '-';
+        document.getElementById('info-status').textContent = u.status || 'AKTIF';
+        document.getElementById('info-nip').textContent = 'NIP: ' + (u.nip || '-');
+        document.getElementById('info-nama').textContent = u.nama || '-';
+        document.getElementById('info-jabatan').textContent = u.jabatan || '-';
+        document.getElementById('info-divisi').textContent = u.divisi || '-';
+        document.getElementById('info-role').textContent = u.role || 'karyawan';
+
+        document.getElementById('nama-lengkap').value = u.nama || '';
+        document.getElementById('email-kantor').value = u.email || '';
+        document.getElementById('no-whatsapp').value = u.no_hp || '';
+      }
+
+      function loadAvatar() {
+        try {
+          var saved = localStorage.getItem(AVATAR_KEY);
+          var img = document.getElementById('profile-avatar-img');
+          var init = document.getElementById('profile-avatar-initial');
+          if (saved) {
+            img.src = saved;
+            img.hidden = false;
+            init.hidden = true;
+          }
+        } catch (_) {}
+      }
+
+      applyUserUI(user);
+      loadAvatar();
+
+      // Pasang Foto
+      var btnFoto = document.getElementById('btn-pasang-foto');
+      var fileInput = document.getElementById('avatar-file-input');
+      btnFoto.addEventListener('click', function () { fileInput.click(); });
+      fileInput.addEventListener('change', function () {
+        var file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = document.getElementById('profile-avatar-img');
+          var init = document.getElementById('profile-avatar-initial');
+          img.src = ev.target.result;
+          img.hidden = false;
+          init.hidden = true;
+          try { localStorage.setItem(AVATAR_KEY, ev.target.result); } catch (_) {}
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Ubah Info Modal (Mengedit Data Karyawan)
+      var editModal = document.getElementById('edit-info-modal');
+      var editForm = document.getElementById('edit-info-form');
+      var editAlert = document.getElementById('edit-info-alert');
+      document.getElementById('btn-ubah-info').addEventListener('click', function () {
+        editAlert.hidden = true;
+        document.getElementById('ei-nama').value = user.nama || '';
+        document.getElementById('ei-phone').value = user.no_hp || '';
+        document.getElementById('ei-email').value = user.email || '';
+        document.getElementById('ei-jabatan').value = user.jabatan || '';
+        document.getElementById('ei-divisi').value = user.divisi || '';
+        editModal.hidden = false;
+      });
+      document.getElementById('edit-info-close').addEventListener('click', function () { editModal.hidden = true; });
+      editModal.addEventListener('click', function (e) { if (e.target === editModal) editModal.hidden = true; });
+
+      editForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var submitBtn = document.getElementById('ei-submit');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'MENYIMPAN...';
+        editAlert.hidden = true;
+
+        var payload = {
+          user_id: user.id,
+          nama: document.getElementById('ei-nama').value.trim(),
+          no_hp: document.getElementById('ei-phone').value.trim(),
+          email: document.getElementById('ei-email').value.trim(),
+          jabatan: document.getElementById('ei-jabatan').value.trim(),
+          divisi: document.getElementById('ei-divisi').value.trim()
+        };
+
+        try {
+          if (session && session.token && window.PortalAPI) {
+            var res = await window.PortalAPI.apiPost('profile_update', payload);
+            user = Object.assign({}, user, res.data);
+            session.user = user;
+            window.PortalAPI.saveSession(session);
+          } else {
+            user = Object.assign({}, user, payload);
+          }
+          applyUserUI(user);
+          editModal.hidden = true;
+        } catch (err) {
+          editAlert.textContent = err.message || 'Gagal memperbarui data karyawan.';
+          editAlert.className = 'px-gutter-md py-gutter-sm rounded-control text-body-sm border bg-error-bg text-error border-error/20';
+          editAlert.hidden = false;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Simpan Perubahan';
+        }
+      });
+
+      // Tombol Pengaturan -> Buka & Scroll ke Section Pengaturan
+      var secPengaturan = document.getElementById('pengaturan');
+      function openPengaturan() {
+        secPengaturan.hidden = false;
+        secPengaturan.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      document.getElementById('btn-pengaturan').addEventListener('click', openPengaturan);
+      document.getElementById('menu-goto-settings').addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById('account-menu').setAttribute('hidden', '');
+        openPengaturan();
+      });
+      document.getElementById('btn-close-pengaturan').addEventListener('click', function () {
+        secPengaturan.hidden = true;
+      });
+
+      // Tabs Pengaturan
       var tabs = document.querySelectorAll('[role="tab"]');
       var panels = {
         profil: document.getElementById('panel-profil'),
         password: document.getElementById('panel-password'),
         tampilan: document.getElementById('panel-tampilan')
       };
-
-      // Hide secondary panels on initial load
-      if (panels.tampilan) panels.tampilan.setAttribute('hidden', '');
-
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
           var target = tab.getAttribute('data-tab');
@@ -255,17 +447,67 @@
             t.classList.toggle('text-text-secondary', !isActive);
           });
           Object.keys(panels).forEach(function (key) {
-            if (panels[key]) {
-              if (key === target) {
-                panels[key].removeAttribute('hidden');
-              } else {
-                panels[key].setAttribute('hidden', '');
-              }
-            }
+            if (panels[key]) panels[key].hidden = (key !== target);
           });
         });
       });
 
+      // Simpan Profil & Password di Pengaturan
+      var settingsAlert = document.getElementById('settings-alert');
+      function showSettingsAlert(msg, isError) {
+        settingsAlert.textContent = msg;
+        settingsAlert.className = isError
+          ? 'px-gutter-md py-gutter-sm rounded-control text-body-sm font-body border bg-error-bg text-error border-error/20'
+          : 'px-gutter-md py-gutter-sm rounded-control text-body-sm font-body border bg-success-bg text-success-text border-success-dot/30';
+        settingsAlert.hidden = false;
+      }
+
+      document.getElementById('form-profil').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var payload = {
+          user_id: user.id,
+          nama: document.getElementById('nama-lengkap').value.trim(),
+          email: document.getElementById('email-kantor').value.trim(),
+          no_hp: document.getElementById('no-whatsapp').value.trim()
+        };
+        try {
+          if (session && session.token && window.PortalAPI) {
+            var res = await window.PortalAPI.apiPost('profile_update', payload);
+            user = Object.assign({}, user, res.data);
+            session.user = user;
+            window.PortalAPI.saveSession(session);
+          } else {
+            user = Object.assign({}, user, payload);
+          }
+          applyUserUI(user);
+          showSettingsAlert('Kontak profil berhasil disimpan.', false);
+        } catch (err) {
+          showSettingsAlert(err.message || 'Gagal menyimpan profil.', true);
+        }
+      });
+
+      document.getElementById('form-password').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var pw1 = document.getElementById('pw-baru').value;
+        var pw2 = document.getElementById('pw-konfirmasi').value;
+        if (pw1 !== pw2) {
+          showSettingsAlert('Konfirmasi password tidak cocok.', true);
+          return;
+        }
+        try {
+          if (session && session.token && window.PortalAPI) {
+            await window.PortalAPI.apiPost('profile_update', { user_id: user.id, password_baru: pw1 });
+            showSettingsAlert('Password berhasil diperbarui.', false);
+            e.target.reset();
+          } else {
+            showSettingsAlert('Login terlebih dahulu untuk mengubah password di server.', true);
+          }
+        } catch (err) {
+          showSettingsAlert(err.message || 'Gagal mengubah password.', true);
+        }
+      });
+
+      // Theme radio
       var themeOpts = document.querySelectorAll('.theme-opt');
       themeOpts.forEach(function (opt) {
         opt.addEventListener('click', function () {
@@ -281,6 +523,8 @@
           });
         });
       });
+
+      // Account dropdown
       var accountTrigger = document.getElementById('account-menu-trigger');
       var accountMenu = document.getElementById('account-menu');
       if (accountTrigger && accountMenu) {
@@ -295,7 +539,6 @@
             accountTrigger.setAttribute('aria-expanded', 'true');
           }
         });
-
         document.addEventListener('click', function (e) {
           if (!accountMenu.hasAttribute('hidden') && !accountMenu.contains(e.target) && !accountTrigger.contains(e.target)) {
             accountMenu.setAttribute('hidden', '');
@@ -305,7 +548,6 @@
       }
     })();
   </script>
-
-
-<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><div data-snapdom-internal id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div>  <script src="js/nav.js"></script>
-</body></html>
+  <script src="js/nav.js"></script>
+</body>
+</html>
