@@ -127,4 +127,11 @@
   } else {
     createDrawer();
   }
+
+  // Daftarkan Service Worker agar mendukung Install App / PWA di Mobile
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
 })();
