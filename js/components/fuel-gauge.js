@@ -18,15 +18,18 @@
     var pct = Math.round((level / total) * 100);
     var state = 'safe';
     var label = 'Aman';
+    var hexColor = '#16A34A';
     var readoutColor = 'text-[#16A34A]';
 
     if (pct < 20) {
       state = 'danger';
       label = 'Kritis';
+      hexColor = '#DC2626';
       readoutColor = 'text-[#DC2626]';
     } else if (pct < 50) {
       state = 'warning';
       label = 'Peringatan';
+      hexColor = '#F59E0B';
       readoutColor = 'text-[#D97706]';
     }
 
@@ -41,6 +44,7 @@
     segments.forEach(function (s, i) {
       var active = i < level;
       s.classList.toggle('active', active);
+      s.style.backgroundColor = active ? hexColor : '#E5E7EB';
       s.setAttribute('aria-checked', active ? 'true' : 'false');
     });
   }
