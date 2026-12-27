@@ -31,11 +31,12 @@
     {
       label: 'Portal Admin',
       items: [
-        { file: 'portal-admin-dashboard-monitoring.html', title: 'Admin — Monitoring', icon: 'monitoring' },
-        { file: 'portal-admin-approval-otomasi-dinas.html', title: 'Admin — Approval Dinas', icon: 'fact_check' },
-        { file: 'portal-admin-kelola-master-data.html', title: 'Admin — Manajemen User & Armada', icon: 'manage_accounts' },
-        { file: 'portal-admin-konfigurasi-laporan.html', title: 'Admin — Laporan, Sistem & Log', icon: 'analytics' },
-        { file: 'pengaturan.html', title: 'Akun Saya', icon: 'person' }
+        { file: 'portal-admin-dashboard-monitoring.html', title: 'Dashboard Monitor', icon: 'monitoring' },
+        { file: 'portal-admin-approval-otomasi-dinas.html', title: 'Approval SPD & WA', icon: 'fact_check' },
+        { file: 'portal-admin-kelola-master-data.html', title: 'Manajemen User', icon: 'group' },
+        { file: 'portal-admin-konfigurasi-laporan.html', title: 'Laporan & Arsip Drive', icon: 'folder_shared' },
+        { file: 'portal-admin-log-keamanan.html', title: 'Log Keamanan', icon: 'shield_person' },
+        { file: 'portal-admin-akun.html', title: 'Akun Admin', icon: 'manage_accounts' }
       ]
     }
   ];
