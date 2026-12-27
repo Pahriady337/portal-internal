@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="id"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Admin — Manajemen User</title>
+  <title>Portal Admin — Kelola Master Data</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
@@ -14,11 +14,11 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body class="bg-background text-text-primary font-body antialiased">
-  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-background bg-soft-grid bg-grid-subtle relative">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-background bg-soft-grid relative">
 
     <!-- Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface border-b border-border px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
-      <button id="sidebar-open-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu sidebar admin" aria-controls="admin-sidebar" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-control bg-surface text-text-primary hover:bg-background active:scale-[0.96] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-10 h-10 rounded-control bg-surface text-text-primary hover:bg-background active:scale-[0.96] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo">
         <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
       </button>
 
@@ -39,10 +39,11 @@
             </div>
           </div>
           <div class="border-t border-border"></div>
-          <a href="portal-admin-akun.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors duration-state-change ease-state-change">
+                    <a href="pengaturan.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">person</span>
-            <span class="font-label text-label-lg" data-design-text-token="label-lg">Akun Saya</span>
+            <span class="font-label text-label-lg">Akun Saya</span>
           </a>
+
           <div class="border-t border-border"></div>
           <a href="dashboard.html" role="menuitem" class="px-gutter-lg py-gutter-md flex items-center gap-gutter-md text-text-primary hover:bg-background transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">swap_horiz</span>
@@ -57,131 +58,141 @@
       </div>
     </header>
 
-    <!-- Hamburger Sidebar Drawer -->
-    <div id="admin-sidebar-backdrop" hidden class="fixed inset-0 z-40 max-w-md mx-auto bg-text-primary/40"></div>
-    <aside id="admin-sidebar" aria-label="Menu Sidebar Portal Admin" hidden class="fixed inset-y-0 left-0 z-50 w-72 bg-surface border-r border-border shadow-[0_12px_32px_-4px_rgba(17,24,39,0.18)] flex flex-col justify-between">
-      <div class="flex flex-col">
-        <div class="px-page-margin py-gutter-md border-b border-border flex items-center justify-between">
-          <span class="font-title text-title-md text-text-primary uppercase tracking-wide" data-design-text-token="title-md">MENU ADMIN</span>
-          <button id="sidebar-close-btn" type="button" aria-label="Tutup menu sidebar" class="w-9 h-9 rounded-control bg-background text-text-secondary hover:text-text-primary flex items-center justify-center">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
-          </button>
-        </div>
-        <nav class="p-gutter-md flex flex-col gap-gutter-xs">
-          <a href="portal-admin-dashboard-monitoring.html" class="px-gutter-md py-gutter-sm rounded-control text-text-primary hover:bg-background flex items-center gap-gutter-md">
-            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">monitoring</span>
-            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard Monitor</span>
-          </a>
-          <a href="portal-admin-approval-otomasi-dinas.html" class="px-gutter-md py-gutter-sm rounded-control text-text-primary hover:bg-background flex items-center gap-gutter-md">
-            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">fact_check</span>
-            <span class="font-label text-label-lg" data-design-text-token="label-lg">Approval SPD &amp; WA</span>
-          </a>
-          <a href="portal-admin-log-keamanan.html" class="px-gutter-md py-gutter-sm rounded-control text-text-primary hover:bg-background flex items-center gap-gutter-md">
-            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">shield_person</span>
-            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log Keamanan</span>
-          </a>
-          <a href="portal-admin-akun.html" class="px-gutter-md py-gutter-sm rounded-control text-text-primary hover:bg-background flex items-center gap-gutter-md">
-            <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">manage_accounts</span>
-            <span class="font-label text-label-lg" data-design-text-token="label-lg">Akun Admin</span>
-          </a>
-        </nav>
-      </div>
-      <div class="p-gutter-md border-t border-border flex flex-col gap-gutter-xs">
-        <a href="dashboard.html" class="px-gutter-md py-gutter-sm rounded-control text-text-primary hover:bg-background flex items-center gap-gutter-md">
-          <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">swap_horiz</span>
-          <span class="font-label text-label-lg" data-design-text-token="label-lg">Mode Karyawan</span>
-        </a>
-        <a href="login.html" class="px-gutter-md py-gutter-sm rounded-control text-error hover:bg-error-bg/50 flex items-center gap-gutter-md">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
-          <span class="font-label text-label-lg" data-design-text-token="label-lg">Log Out</span>
-        </a>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="flex-1 px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-xl">
 
       <div class="flex items-baseline justify-between gap-gutter-sm">
-        <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Manajemen User</h2>
-        <span class="font-label text-label-sm text-brand-indigo tabular-nums" data-design-text-token="label-sm">3 Akun</span>
+        <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Kelola Master Data</h2>
+        <span class="font-label text-label-sm text-brand-indigo" data-design-text-token="label-sm">CRUD Operasional</span>
       </div>
 
-      <!-- Daftar User -->
-      <section id="panel-user" class="flex flex-col gap-gutter-md" aria-label="Manajemen Akun User">
+      <!-- 2-Category Master Switcher (Armada & User) -->
+      <div role="tablist" aria-label="Kategori Master Data" class="bg-surface border border-border rounded-pill p-gutter-xs grid grid-cols-2 gap-gutter-xs shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)]">
+        <button type="button" role="tab" aria-selected="true" data-master-tab="armada" class="master-tab py-gutter-sm px-gutter-xs rounded-pill bg-background text-brand-indigo font-label text-label-sm text-center">Armada</button>
+        <button type="button" role="tab" aria-selected="false" data-master-tab="users" class="master-tab py-gutter-sm px-gutter-xs rounded-pill text-text-secondary font-label text-label-sm text-center">User</button>
+      </div>
+
+      <!-- TAB 1: Master Mobil Kantor -->
+      <section id="panel-armada" class="master-panel flex flex-col gap-gutter-md" aria-label="Master Mobil Kantor">
         <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-lg rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Tambah Unit Armada</span>
+        </button>
+
+        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Toyota Avanza — KH 1234 XX</h3>
+            <p class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">KM Terakhir: 45.210 km</p>
+          </div>
+          <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-warning-bg text-warning-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">DIPINJAM</span>
+        </article>
+
+        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Toyota Innova — KH 9012 ZZ</h3>
+            <p class="font-body text-body-sm text-text-secondary tabular-nums" data-design-text-token="body-sm">KM Terakhir: 62.295 km</p>
+          </div>
+          <span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">TERSEDIA</span>
+        </article>
+      </section>
+
+      <!-- TAB 4: Manajemen Akun Karyawan (Users) -->
+      <section id="panel-users" class="master-panel hidden flex flex-col gap-gutter-md" aria-label="Manajemen Akun Karyawan">
+        <button id="btn-add-user" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-lg rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg shadow-[0_6px_16px_-4px_rgba(79,70,229,0.35)]">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
           <span data-design-text-token="label-lg">Tambah Akun Karyawan</span>
         </button>
 
-        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
-          <div class="flex items-start justify-between gap-gutter-sm">
-            <div class="min-w-0 flex flex-col gap-gutter-xs">
-              <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">PAHRIADY</h3>
-              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">@pahriady • Div. Umum • Role: User</p>
-            </div>
-            <span class="status-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">AKTIF</span>
-          </div>
-          <div class="grid grid-cols-2 gap-gutter-sm">
-            <button type="button" class="py-gutter-xs px-gutter-sm rounded-control bg-background border border-border text-text-primary font-label text-label-sm">Edit / Reset Password</button>
-            <button type="button" class="toggle-status-btn py-gutter-xs px-gutter-sm rounded-control bg-warning-bg text-warning-text font-label text-label-sm">Nonaktifkan</button>
-          </div>
-        </article>
-
-        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
-          <div class="flex items-start justify-between gap-gutter-sm">
-            <div class="min-w-0 flex flex-col gap-gutter-xs">
-              <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Rina Wijaya</h3>
-              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">@rina.wijaya • Div. Keuangan • Role: Admin</p>
-            </div>
-            <span class="status-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">AKTIF</span>
-          </div>
-          <div class="grid grid-cols-2 gap-gutter-sm">
-            <button type="button" class="py-gutter-xs px-gutter-sm rounded-control bg-background border border-border text-text-primary font-label text-label-sm">Edit / Reset Password</button>
-            <button type="button" class="toggle-status-btn py-gutter-xs px-gutter-sm rounded-control bg-warning-bg text-warning-text font-label text-label-sm">Nonaktifkan</button>
-          </div>
-        </article>
-
-        <article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">
-          <div class="flex items-start justify-between gap-gutter-sm">
-            <div class="min-w-0 flex flex-col gap-gutter-xs">
-              <h3 class="font-title text-title-sm text-text-primary" data-design-text-token="title-sm">Budi Santoso</h3>
-              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">@budi.santoso • Div. Operasional • Role: User</p>
-            </div>
-            <span class="status-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-error-bg text-error font-badge text-badge-xs uppercase" data-design-text-token="badge-xs">NONAKTIF</span>
-          </div>
-          <div class="grid grid-cols-2 gap-gutter-sm">
-            <button type="button" class="py-gutter-xs px-gutter-sm rounded-control bg-background border border-border text-text-primary font-label text-label-sm">Edit / Reset Password</button>
-            <button type="button" class="toggle-status-btn py-gutter-xs px-gutter-sm rounded-control bg-primary-soft text-brand-indigo font-label text-label-sm">Aktifkan</button>
-          </div>
-        </article>
+        <div id="users-list-container" class="flex flex-col gap-gutter-md">
+          <p class="font-body text-body-sm text-text-secondary text-center py-gutter-md">Memuat daftar akun...</p>
+        </div>
       </section>
 
     </main>
+
+    <!-- Modal Tambah / Edit Akun Karyawan -->
+    <div id="user-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-center justify-center p-page-margin">
+      <div role="dialog" aria-modal="true" aria-labelledby="user-modal-title" class="w-full max-w-sm bg-surface border border-border rounded-card p-section shadow-2xl flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h2 id="user-modal-title" class="font-headline text-headline-md text-text-primary">Tambah Akun Karyawan</h2>
+          <button type="button" id="user-modal-close" class="w-8 h-8 rounded-sm text-text-secondary hover:bg-background inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div id="user-modal-alert" hidden class="px-gutter-md py-gutter-sm rounded-control text-body-sm border"></div>
+        <form id="user-form" class="flex flex-col gap-gutter-sm">
+          <input type="hidden" id="u-id">
+          <div>
+            <label for="u-nama" class="font-label text-label-sm text-text-primary">Nama Lengkap</label>
+            <input id="u-nama" type="text" required class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div>
+              <label for="u-nip" class="font-label text-label-sm text-text-primary">NIP</label>
+              <input id="u-nip" type="text" required class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+            </div>
+            <div>
+              <label for="u-username" class="font-label text-label-sm text-text-primary">Username</label>
+              <input id="u-username" type="text" required class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+            </div>
+          </div>
+          <div>
+            <label for="u-email" class="font-label text-label-sm text-text-primary">Email (untuk Reset Password)</label>
+            <input id="u-email" type="email" required class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div>
+              <label for="u-divisi" class="font-label text-label-sm text-text-primary">Divisi</label>
+              <input id="u-divisi" type="text" value="Umum" class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+            </div>
+            <div>
+              <label for="u-role" class="font-label text-label-sm text-text-primary">Role</label>
+              <select id="u-role" class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+                <option value="karyawan">Karyawan</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="u-password" class="font-label text-label-sm text-text-primary">Password <span id="u-pass-hint" class="text-text-secondary font-normal">(otomatis di-hash)</span></label>
+            <input id="u-password" type="password" minlength="6" placeholder="Min. 6 karakter" class="mt-1 w-full px-3 py-2 rounded-control border border-border text-body-md">
+          </div>
+          <button id="u-submit" type="submit" class="mt-2 w-full py-gutter-md rounded-control bg-gradient-to-r from-brand-purple to-brand-indigo text-on-brand font-label text-label-lg uppercase">
+            Simpan Akun
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Fixed Bottom Navigation Bar (4-tab Admin Shell) -->
+    <nav aria-label="Navigasi Portal Admin" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-border">
+      <div class="grid grid-cols-4 items-center">
+        <a href="portal-admin-dashboard-monitoring.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Monitor</span>
+        </a>
+
+        <a href="portal-admin-approval-otomasi-dinas.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Approval</span>
+        </a>
+
+        <span aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-brand-indigo">
+          <span class="material-symbols-outlined text-[22px] icon-filled" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Master</span>
+        </span>
+
+        <a href="portal-admin-konfigurasi-laporan.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Sistem</span>
+        </a>
+      </div>
+    </nav>
 
   </div>
 
   <script>
     (function () {
-      var sidebar = document.getElementById('admin-sidebar');
-      var backdrop = document.getElementById('admin-sidebar-backdrop');
-      var openBtn = document.getElementById('sidebar-open-btn');
-      var closeBtn = document.getElementById('sidebar-close-btn');
-      function setSidebar(open) {
-        if (!sidebar || !backdrop || !openBtn) return;
-        if (open) {
-          sidebar.removeAttribute('hidden');
-          backdrop.removeAttribute('hidden');
-          openBtn.setAttribute('aria-expanded', 'true');
-        } else {
-          sidebar.setAttribute('hidden', '');
-          backdrop.setAttribute('hidden', '');
-          openBtn.setAttribute('aria-expanded', 'false');
-        }
-      }
-      if (openBtn) openBtn.addEventListener('click', function () { setSidebar(true); });
-      if (closeBtn) closeBtn.addEventListener('click', function () { setSidebar(false); });
-      if (backdrop) backdrop.addEventListener('click', function () { setSidebar(false); });
-
       var trigger = document.getElementById('account-menu-trigger');
       var menu = document.getElementById('account-menu');
       if (trigger && menu) {
@@ -204,22 +215,21 @@
         });
       }
 
-      document.querySelectorAll('.toggle-status-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var card = btn.closest('article');
-          var badge = card.querySelector('.status-badge');
-          var isActive = badge.textContent.trim() === 'AKTIF';
-          if (isActive) {
-            badge.textContent = 'NONAKTIF';
-            badge.className = 'status-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-error-bg text-error font-badge text-badge-xs uppercase';
-            btn.textContent = 'Aktifkan';
-            btn.className = 'toggle-status-btn py-gutter-xs px-gutter-sm rounded-control bg-primary-soft text-brand-indigo font-label text-label-sm';
-          } else {
-            badge.textContent = 'AKTIF';
-            badge.className = 'status-badge shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill bg-success-bg text-success-text font-badge text-badge-xs uppercase';
-            btn.textContent = 'Nonaktifkan';
-            btn.className = 'toggle-status-btn py-gutter-xs px-gutter-sm rounded-control bg-warning-bg text-warning-text font-label text-label-sm';
-          }
+      var tabs = document.querySelectorAll('.master-tab');
+      var panels = document.querySelectorAll('.master-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-master-tab');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-background', active);
+            t.classList.toggle('text-brand-indigo', active);
+            t.classList.toggle('text-text-secondary', !active);
+          });
+          panels.forEach(function (panel) {
+            panel.classList.toggle('hidden', panel.id !== 'panel-' + target);
+          });
         });
       });
     })();
@@ -227,5 +237,148 @@
 
 
   <script src="js/api.js"></script>
-  <script src="js/admin.js"></script>
+  <script>
+    (function () {
+      var listEl = document.getElementById('users-list-container');
+      var modal = document.getElementById('user-modal');
+      var form = document.getElementById('user-form');
+      var alertBox = document.getElementById('user-modal-alert');
+      var addBtn = document.getElementById('btn-add-user');
+      var closeBtn = document.getElementById('user-modal-close');
+      var loadedUsers = false;
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      async function loadUsers() {
+        if (!window.PortalAPI || !listEl) return;
+        listEl.innerHTML = '<p class="font-body text-body-sm text-text-secondary text-center py-gutter-md">Memuat daftar akun dari Google Sheets...</p>';
+        try {
+          var res = await window.PortalAPI.apiGet('master_list', { entity: 'users' });
+          var users = res.data || [];
+          if (!users.length) {
+            listEl.innerHTML = '<p class="font-body text-body-sm text-text-secondary text-center py-gutter-md">Belum ada akun karyawan.</p>';
+            return;
+          }
+          listEl.innerHTML = users.map(function (u) {
+            var isActive = String(u.status || '').toUpperCase() === 'AKTIF';
+            var badgeCls = isActive ? 'bg-success-bg text-success-text' : 'bg-warning-bg text-warning-text';
+            var toggleLabel = isActive ? 'Nonaktifkan' : 'Aktifkan';
+            var nextStatus = isActive ? 'NONAKTIF' : 'AKTIF';
+            return (
+              '<article class="bg-surface border border-border rounded-card p-gutter-lg shadow-[0_2px_8px_-2px_rgba(17,24,39,0.04)] flex flex-col gap-gutter-md">' +
+                '<div class="flex items-start justify-between gap-gutter-sm">' +
+                  '<div class="min-w-0">' +
+                    '<h3 class="font-title text-title-sm text-text-primary truncate">' + esc(u.nama) + '</h3>' +
+                    '<p class="font-body text-body-sm text-text-secondary truncate">' + esc(u.username) + ' • ' + esc(u.divisi || '-') + ' • Role: ' + esc(u.role) + '</p>' +
+                    '<p class="font-body text-body-sm text-text-secondary truncate">' + esc(u.email || 'Belum ada email') + '</p>' +
+                  '</div>' +
+                  '<span class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-pill ' + badgeCls + ' font-badge text-badge-xs uppercase">' + esc(u.status) + '</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-gutter-sm">' +
+                  '<button type="button" data-action="edit-pass" data-user=\'' + esc(JSON.stringify(u)) + '\' class="py-gutter-xs px-gutter-sm rounded-control bg-background border border-border text-text-primary font-label text-label-sm">Edit / Reset Pass</button>' +
+                  '<button type="button" data-action="toggle-status" data-id="' + esc(u.id) + '" data-next="' + nextStatus + '" class="py-gutter-xs px-gutter-sm rounded-control bg-warning-bg text-warning-text font-label text-label-sm">' + toggleLabel + '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+        } catch (err) {
+          listEl.innerHTML = '<p class="font-body text-body-sm text-error text-center py-gutter-md">' + esc(err.message) + '</p>';
+        }
+      }
+
+      function openUserModal(u) {
+        alertBox.hidden = true;
+        document.getElementById('u-id').value = u ? u.id : '';
+        document.getElementById('u-nama').value = u ? (u.nama || '') : '';
+        document.getElementById('u-nip').value = u ? (u.nip || '') : '';
+        document.getElementById('u-username').value = u ? (u.username || '') : '';
+        document.getElementById('u-email').value = u ? (u.email || '') : '';
+        document.getElementById('u-divisi').value = u ? (u.divisi || '') : 'Umum';
+        document.getElementById('u-role').value = u ? (u.role || 'karyawan') : 'karyawan';
+        document.getElementById('u-password').value = '';
+        document.getElementById('u-password').required = !u;
+        document.getElementById('user-modal-title').textContent = u ? 'Edit / Reset Password Akun' : 'Tambah Akun Karyawan';
+        document.getElementById('u-pass-hint').textContent = u ? '(kosongkan jika tidak ubah password)' : '(wajib, otomatis di-hash)';
+        modal.hidden = false;
+      }
+
+      if (addBtn) addBtn.addEventListener('click', function () { openUserModal(null); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { modal.hidden = true; });
+      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+
+      if (listEl) {
+        listEl.addEventListener('click', async function (e) {
+          var btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          var act = btn.getAttribute('data-action');
+          if (act === 'edit-pass') {
+            var u = JSON.parse(btn.getAttribute('data-user'));
+            openUserModal(u);
+          } else if (act === 'toggle-status') {
+            btn.disabled = true;
+            try {
+              await window.PortalAPI.apiPost('master_upsert', {
+                entity: 'users',
+                data: { id: btn.getAttribute('data-id'), status: btn.getAttribute('data-next') }
+              });
+              loadUsers();
+            } catch (err) {
+              alert(err.message);
+              btn.disabled = false;
+            }
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var submitBtn = document.getElementById('u-submit');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'MENYIMPAN...';
+          alertBox.hidden = true;
+
+          var data = {
+            id: document.getElementById('u-id').value || undefined,
+            nama: document.getElementById('u-nama').value.trim(),
+            nip: document.getElementById('u-nip').value.trim(),
+            username: document.getElementById('u-username').value.trim(),
+            email: document.getElementById('u-email').value.trim(),
+            divisi: document.getElementById('u-divisi').value.trim(),
+            role: document.getElementById('u-role').value,
+            password: document.getElementById('u-password').value
+          };
+          if (!data.password) delete data.password;
+
+          try {
+            await window.PortalAPI.apiPost('master_upsert', { entity: 'users', data: data });
+            modal.hidden = true;
+            loadUsers();
+          } catch (err) {
+            alertBox.textContent = err.message || 'Gagal menyimpan akun.';
+            alertBox.className = 'px-gutter-md py-gutter-sm rounded-control text-body-sm border bg-error-bg text-error border-error/20';
+            alertBox.hidden = false;
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Simpan Akun';
+          }
+        });
+      }
+
+      var usersTabBtn = document.querySelector('[data-master-tab="users"]');
+      if (usersTabBtn) {
+        usersTabBtn.addEventListener('click', function () {
+          if (!loadedUsers) {
+            loadedUsers = true;
+            loadUsers();
+          }
+        });
+      }
+    })();
+  </script>
+  <script src="js/nav.js"></script>
 </body></html>
