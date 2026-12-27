@@ -128,17 +128,18 @@
                 child.classList.add('hidden');
               }
             });
+            var isGrid = !!label.closest('.grid-cols-2');
             label.classList.add('relative', 'overflow-hidden');
             label.style.padding = '0';
-            label.style.minHeight = '160px';
+            label.style.minHeight = isGrid ? '120px' : '160px';
 
             var oldPrev = label.querySelector('.photo-preview-thumb');
             if (oldPrev) oldPrev.remove();
             var prev = document.createElement('div');
-            prev.className = 'photo-preview-thumb relative w-full h-48';
+            prev.className = 'photo-preview-thumb relative w-full ' + (isGrid ? 'h-32' : 'h-48');
             prev.innerHTML =
               '<img src="' + base64 + '" alt="Preview Foto" class="w-full h-full object-cover block">' +
-              '<span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/65 text-white text-[11px] font-semibold backdrop-blur-[2px]">✓ Siap • Ketuk untuk ganti</span>';
+              '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white text-[10px] font-semibold backdrop-blur-[2px]">✓ Siap • Ganti</span>';
             label.appendChild(prev);
           }
         } catch (err) {
