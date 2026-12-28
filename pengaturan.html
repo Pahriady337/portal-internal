@@ -331,7 +331,7 @@
 
       function loadAvatar() {
         try {
-          var saved = localStorage.getItem(AVATAR_KEY);
+          var saved = user.foto_url || localStorage.getItem(AVATAR_KEY);
           var img = document.getElementById('profile-avatar-img');
           var init = document.getElementById('profile-avatar-initial');
           if (saved) {
@@ -345,7 +345,7 @@
       applyUserUI(user);
       loadAvatar();
 
-      // Pasang Foto
+      // Pasang Foto (Kompres + Simpan ke Google Drive POTO_USER)
       var btnFoto = document.getElementById('btn-pasang-foto');
       var fileInput = document.getElementById('avatar-file-input');
       btnFoto.addEventListener('click', function () { fileInput.click(); });
@@ -354,12 +354,41 @@
         if (!file) return;
         var reader = new FileReader();
         reader.onload = function (ev) {
-          var img = document.getElementById('profile-avatar-img');
-          var init = document.getElementById('profile-avatar-initial');
-          img.src = ev.target.result;
-          img.hidden = false;
-          init.hidden = true;
-          try { localStorage.setItem(AVATAR_KEY, ev.target.result); } catch (_) {}
+          var image = new Image();
+          image.onload = async function () {
+            var max = 512;
+            var w = image.width, h = image.height;
+            if (w > max || h > max) {
+              if (w > h) { h = Math.round((h * max) / w); w = max; }
+              else { w = Math.round((w * max) / h); h = max; }
+            }
+            var c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(image, 0, 0, w, h);
+            var compressed = c.toDataURL('image/jpeg', 0.8);
+
+            var img = document.getElementById('profile-avatar-img');
+            var init = document.getElementById('profile-avatar-initial');
+            img.src = compressed;
+            img.hidden = false;
+            init.hidden = true;
+            try { localStorage.setItem(AVATAR_KEY, compressed); } catch (_) {}
+
+            if (session && session.token && window.PortalAPI) {
+              try {
+                var res = await window.PortalAPI.apiPost('profile_update', {
+                  user_id: user.id,
+                  foto_profil: compressed
+                });
+                if (res.data && res.data.foto_url) {
+                  user.foto_url = res.data.foto_url;
+                  session.user = user;
+                  window.PortalAPI.saveSession(session);
+                }
+              } catch (_) {}
+            }
+          };
+          image.src = ev.target.result;
         };
         reader.readAsDataURL(file);
       });
