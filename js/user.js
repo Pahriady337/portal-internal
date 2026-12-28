@@ -487,7 +487,7 @@
           if (!requireUserSession()) return;
           setSubmitting(form, true, 'MENGIRIM...', 'Ajukan Perjalanan Dinas');
           try {
-            await window.PortalAPI.apiPost('dinas_create', {
+            var res = await window.PortalAPI.apiPost('dinas_create', {
               user_id: user.id,
               nama_user: user.nama || user.username,
               no_surat: (document.getElementById('no-surat-tugas').value || '').trim(),
@@ -497,8 +497,23 @@
               keperluan: (document.getElementById('keperluan-dinas').value || '').trim(),
               estimasi_biaya: Number(document.getElementById('uang-makan').value || 0)
             });
-            showToast('Pengajuan perjalanan dinas berhasil dikirim!');
-            setTimeout(function () { window.location.href = 'dashboard.html'; }, 900);
+            var saved = res.data || {};
+            var waNum = String(saved.hrd_wa_number || '6281111111111').replace(/[^0-9]/g, '');
+            var approveUrl = window.location.origin + window.location.pathname.replace(/[^/]*$/, '') +
+              'portal-admin-approval-otomasi-dinas.html?id=' + encodeURIComponent(saved.id || '');
+            var waText =
+              '*PENGAJUAN PERJALANAN DINAS*\n' +
+              'ID: ' + (saved.id || '-') + '\n' +
+              'No. Surat: ' + (saved.no_surat || '-') + '\n' +
+              'Pemohon: ' + (user.nama || user.username) + '\n' +
+              'Tujuan: ' + (saved.tujuan || '-') + '\n' +
+              'Tanggal: ' + (saved.tgl_berangkat || '-') + ' s/d ' + (saved.tgl_pulang || '-') + '\n' +
+              'Keperluan: ' + (saved.keperluan || '-') + '\n\n' +
+              'Link Approve Admin:\n' + approveUrl;
+            var waUrl = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(waText);
+            showToast('Tersimpan! Membuka WhatsApp HRD...');
+            window.open(waUrl, '_blank', 'noopener');
+            setTimeout(function () { window.location.href = 'dashboard.html'; }, 1200);
           } catch (err) {
             showToast(err.message || 'Gagal mengirim pengajuan dinas.', true);
             setSubmitting(form, false, 'MENGIRIM...', 'Ajukan Perjalanan Dinas');
