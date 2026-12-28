@@ -307,15 +307,22 @@
   function initPinjamBarang() {
     var form = document.querySelector('form');
     if (!form) return;
+    var namaEl = document.getElementById('nama-peminjam');
+    var divisiEl = document.getElementById('divisi-peminjam');
+    if (namaEl && user && user.nama && !namaEl.value) namaEl.value = user.nama;
+    if (divisiEl && user && user.divisi && !divisiEl.value) divisiEl.value = user.divisi;
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       if (!requireUserSession()) return;
       var fotoInput = document.getElementById('foto-barang-awal');
+      var namaPeminjam = (namaEl && namaEl.value.trim()) || user.nama || user.username;
+      var divisiPeminjam = (divisiEl && divisiEl.value.trim()) || '';
       setSubmitting(form, true, 'MENGIRIM...', 'Ajukan Peminjaman Barang');
       try {
         await window.PortalAPI.apiPost('barang_create', {
           user_id: user.id,
-          nama_user: user.nama || user.username,
+          nama_user: divisiPeminjam ? (namaPeminjam + ' (' + divisiPeminjam + ')') : namaPeminjam,
           barang: (document.getElementById('pilih-barang').value || '').trim(),
           jumlah: Number(document.getElementById('jumlah-unit').value || 1),
           tgl_pinjam: document.getElementById('tgl-pinjam').value,

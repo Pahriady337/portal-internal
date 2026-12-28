@@ -45,6 +45,17 @@
 
         <!-- Item & Loan Details Card -->
         <section aria-label="Detail Peminjaman Barang" class="bg-surface border border-border rounded-card p-gutter-xl shadow-[0_2px_8px_-2px_rgba(17,24,39,0.05)] flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="nama-peminjam" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Nama Peminjam</label>
+              <input id="nama-peminjam" name="nama_peminjam" type="text" placeholder="Nama lengkap" required class="w-full px-gutter-md py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md placeholder:text-text-secondary focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="divisi-peminjam" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Divisi</label>
+              <input id="divisi-peminjam" name="divisi" type="text" placeholder="Contoh: Umum" required class="w-full px-gutter-md py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md placeholder:text-text-secondary focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
+            </div>
+          </div>
+
           <div class="flex flex-col gap-gutter-xs">
             <label for="pilih-barang" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Nama Barang yang Dipinjam</label>
             <input id="pilih-barang" name="barang" type="text" placeholder="Contoh: Bor Listrik, Kabel Roll 15m, Alkon" required class="w-full px-gutter-lg py-gutter-md rounded-control border border-border bg-surface text-text-primary font-body text-body-md placeholder:text-text-secondary focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20 focus:outline-none">
