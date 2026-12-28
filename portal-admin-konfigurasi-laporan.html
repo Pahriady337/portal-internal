@@ -149,21 +149,6 @@
         </div>
       </section>
 
-      <!-- Section 3: Log Keamanan -->
-      <section id="log-keamanan" aria-label="Log Keamanan" class="flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Log Keamanan</h2>
-          <button id="btn-refresh-logs" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-control bg-surface border border-border text-brand-indigo font-label text-label-sm hover:bg-background">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
-            <span>Muat Ulang</span>
-          </button>
-        </div>
-
-        <div id="security-logs-list" class="flex flex-col gap-gutter-sm">
-          <p class="font-body text-body-sm text-text-secondary text-center py-gutter-md">Memuat log keamanan...</p>
-        </div>
-      </section>
-
     </main>
     <!-- Fixed Bottom Navigation Bar (5-tab Admin Shell) -->
     <nav aria-label="Navigasi Portal Admin" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-border">
@@ -184,7 +169,7 @@
           <span class="material-symbols-outlined text-[22px] icon-filled" aria-hidden="true">tune</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Sistem</span>
         </span>
-        <a href="portal-admin-konfigurasi-laporan.html#log-keamanan" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+        <a href="portal-admin-log-keamanan.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shield_person</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
         </a>
@@ -297,39 +282,6 @@
           }
         });
       }
-
-      // Log Keamanan
-      var logsEl = document.getElementById('security-logs-list');
-      var refreshLogsBtn = document.getElementById('btn-refresh-logs');
-      async function loadSecurityLogs() {
-        if (!logsEl) return;
-        try {
-          var res = await window.PortalAPI.apiGet('security_logs');
-          var logs = res.data || [];
-          if (!logs.length) {
-            logsEl.innerHTML = '<p class="font-body text-body-sm text-text-secondary text-center py-gutter-md">Belum ada aktivitas keamanan tercatat.</p>';
-            return;
-          }
-          logsEl.innerHTML = logs.slice(0, 20).map(function (l) {
-            var st = String(l.status || '').toUpperCase();
-            var ok = st === 'BERHASIL';
-            var cls = ok ? 'bg-success-bg text-success-text' : 'bg-error-bg text-error';
-            return (
-              '<article class="bg-surface border border-border rounded-card p-gutter-md flex items-start justify-between gap-gutter-sm">' +
-                '<div class="min-w-0">' +
-                  '<p class="font-title text-title-sm text-text-primary truncate">' + (l.aktivitas || 'AKTIVITAS') + ' — @' + (l.username || '-') + '</p>' +
-                  '<p class="font-body text-body-sm text-text-secondary truncate">' + (l.detail || '') + ' • ' + (l.waktu || '') + '</p>' +
-                '</div>' +
-                '<span class="shrink-0 inline-flex items-center px-gutter-sm py-0.5 rounded-pill ' + cls + ' font-badge text-badge-xs uppercase">' + st + '</span>' +
-              '</article>'
-            );
-          }).join('');
-        } catch (err) {
-          logsEl.innerHTML = '<p class="font-body text-body-sm text-error text-center py-gutter-md">' + (err.message || 'Gagal memuat log') + '</p>';
-        }
-      }
-      loadSecurityLogs();
-      if (refreshLogsBtn) refreshLogsBtn.addEventListener('click', loadSecurityLogs);
 
       if (form) {
         form.addEventListener('submit', async function (e) {
