@@ -150,7 +150,7 @@
       </section>
 
       <!-- Section 3: Log Keamanan -->
-      <section aria-label="Log Keamanan" class="flex flex-col gap-gutter-md">
+      <section id="log-keamanan" aria-label="Log Keamanan" class="flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm">
           <h2 class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Log Keamanan</h2>
           <button id="btn-refresh-logs" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-control bg-surface border border-border text-brand-indigo font-label text-label-sm hover:bg-background">
@@ -165,29 +165,29 @@
       </section>
 
     </main>
-
-    <!-- Fixed Bottom Navigation Bar (4-tab Admin Shell) -->
+    <!-- Fixed Bottom Navigation Bar (5-tab Admin Shell) -->
     <nav aria-label="Navigasi Portal Admin" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-surface border-t border-border">
-      <div class="grid grid-cols-4 items-center">
+      <div class="grid grid-cols-5 items-center">
         <a href="portal-admin-dashboard-monitoring.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">monitoring</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Monitor</span>
         </a>
-
         <a href="portal-admin-approval-otomasi-dinas.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Approval</span>
         </a>
-
         <a href="portal-admin-kelola-master-data.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
-          <span class="font-label text-label-sm" data-design-text-token="label-sm">Master</span>
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Data User</span>
         </a>
-
         <span aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-brand-indigo">
           <span class="material-symbols-outlined text-[22px] icon-filled" aria-hidden="true">tune</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Sistem</span>
         </span>
+        <a href="portal-admin-konfigurasi-laporan.html#log-keamanan" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-text-secondary hover:text-text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shield_person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
+        </a>
       </div>
     </nav>
 
