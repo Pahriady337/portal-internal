@@ -162,4 +162,9 @@
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     });
   }
+
+  // Muat komponen efek mobile (Pull-to-Refresh, FAB, Bottom Sheet, Swipe, Skeleton)
+  var fxScript = document.createElement('script');
+  fxScript.src = 'js/components/mobile-fx.js';
+  document.body.appendChild(fxScript);
 })();

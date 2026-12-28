@@ -1,0 +1,107 @@
+/* 8 Efek Web Mobile Native: Bottom Sheet, Pull to Refresh, Skeleton, Scroll Snap, FAB, Swipe */
+
+/* 1. Skeleton Loading Shimmer */
+@keyframes portalShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
+  background-size: 200% 100%;
+  animation: portalShimmer 1.3s infinite linear;
+  border-radius: 10px;
+}
+
+/* 2. Scroll Snap Horizontal */
+.snap-x-row {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.snap-x-row::-webkit-scrollbar {
+  display: none;
+}
+.snap-x-row > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* 3. Pull to Refresh Indicator */
+.ptr-indicator {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  z-index: 45;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4F46E5;
+  box-shadow: 0 6px 16px -4px rgba(17, 24, 39, 0.14);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.18s ease;
+  pointer-events: none;
+}
+
+/* 4. Bottom Sheet + Swipe to Dismiss */
+.bottom-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(17, 24, 39, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bottom-sheet {
+  width: 100%;
+  max-width: 28rem;
+  background: #FFFFFF;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+  padding: 10px 16px 24px;
+  box-shadow: 0 -12px 32px rgba(17, 24, 39, 0.18);
+  transform: translateY(0);
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1);
+  touch-action: pan-y;
+}
+
+.bottom-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #D1D5DB;
+  margin: 0 auto 14px;
+}
+
+/* 5. Floating Action Button (FAB) */
+.portal-fab {
+  position: fixed;
+  right: max(16px, calc(50% - 208px));
+  bottom: 74px;
+  z-index: 35;
+  width: 50px;
+  height: 50px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #7C3AED, #4F46E5);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.portal-fab:active {
+  transform: scale(0.92);
+}
